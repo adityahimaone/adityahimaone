@@ -1,246 +1,217 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="880" height="380" viewBox="0 0 880 380" role="img" aria-label="Aditya Himawan — Frontend Engineer &amp; Design Engineer">
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="404" viewBox="0 0 880 404" role="img" aria-label="Sunnyside Studio — Aditya Himawan, Frontend &amp; Design Engineer">
   <defs>
-    <pattern id="grid-light" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="#ECE9E1" stroke-width="0.75"/>
+    <pattern id="paper-dots-light" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="#191a2e" fill-opacity="0.10"/>
     </pattern>
-    <pattern id="grid-major-light" width="100" height="100" patternUnits="userSpaceOnUse">
-      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="#DDD9CE" stroke-width="0.85"/>
+    <pattern id="cobalt-dots-light" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.2" fill="#fffaf1" fill-opacity="0.16"/>
     </pattern>
-    <linearGradient id="curve-fade-light" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="#FF4D00" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="#FF4D00" stop-opacity="1"/>
-    </linearGradient>
-    <clipPath id="hero-clip-light">
-      <rect x="0.5" y="0.5" width="879" height="379" rx="10"/>
+    <clipPath id="hero-frame-light">
+      <rect x="1" y="1" width="872" height="396" rx="16"/>
     </clipPath>
   </defs>
 
   <style>
-    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; }
-    .draw-redline {
-      stroke-dasharray: 460;
-      stroke-dashoffset: 0;
-      animation: pulseRedline 4.4s ease-in-out infinite;
+    .disp { font-family: 'Syne', 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+    .sans { font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+    .mono { font-family: 'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+    .sun-rays {
+      transform-origin: 31px 29.5px;
+      animation: spinRays 28s linear infinite;
     }
-    .draw-curve {
-      stroke-dasharray: 340;
-      stroke-dashoffset: 340;
-      animation: drawCurve 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    .sun-eyes {
+      transform-origin: 31px 27.7px;
+      animation: blinkEyes 5.2s ease-in-out infinite;
     }
-    .pulse-dot {
-      animation: pulseBeacon 2.4s ease-in-out infinite;
-      transform-origin: center;
+    .spring-draw {
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: drawSpring 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
     .pill-glide {
-      animation: glidePill 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: glideButter 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }
-    .scan-tick {
-      animation: scanRuler 9s linear infinite;
+    .live-dot {
+      animation: pulseLive 2.4s ease-in-out infinite;
     }
-    .handle-ring {
-      animation: ringBreathe 3.2s ease-in-out infinite;
+    @keyframes spinRays {
+      from { transform: rotate(0deg); }
+      to { transform: rotate(360deg); }
     }
-    .fade-in-1 { opacity: 1; }
-    .fade-in-2 { opacity: 1; }
-    .fade-in-3 { opacity: 1; }
-
-    @keyframes pulseRedline {
-      0%, 100% { opacity: 0.9; }
-      50% { opacity: 0.45; }
+    @keyframes blinkEyes {
+      0%, 44%, 50%, 100% { transform: scaleY(1); }
+      47% { transform: scaleY(0.12); }
     }
-    @keyframes drawCurve {
-      0% { stroke-dashoffset: 340; opacity: 0.4; }
-      18% { stroke-dashoffset: 0; opacity: 1; }
+    @keyframes drawSpring {
+      0% { stroke-dashoffset: 320; opacity: 0.4; }
+      22% { stroke-dashoffset: 0; opacity: 1; }
       82% { stroke-dashoffset: 0; opacity: 1; }
-      100% { stroke-dashoffset: -340; opacity: 0.25; }
+      100% { stroke-dashoffset: -320; opacity: 0.3; }
     }
-    @keyframes pulseBeacon {
+    @keyframes glideButter {
+      0%, 8% { transform: translateX(0px); }
+      58%, 76% { transform: translateX(148px); }
+      100% { transform: translateX(0px); }
+    }
+    @keyframes pulseLive {
       0%, 100% { opacity: 1; }
       50% { opacity: 0.35; }
     }
-    @keyframes glidePill {
-      0%, 8% { transform: translateX(0px); }
-      58%, 74% { transform: translateX(176px); }
-      100% { transform: translateX(0px); }
-    }
-    @keyframes scanRuler {
-      0% { transform: translateX(0px); opacity: 0; }
-      6% { opacity: 1; }
-      94% { opacity: 1; }
-      100% { transform: translateX(808px); opacity: 0; }
-    }
-    @keyframes ringBreathe {
-      0%, 100% { r: 6; opacity: 0.45; }
-      50% { r: 9; opacity: 0.12; }
-    }
-    @keyframes fadeUp {
-      from { opacity: 0; transform: translateY(6px); }
-      to { opacity: 1; transform: translateY(0); }
-    }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
-      .draw-redline, .draw-curve { stroke-dashoffset: 0; opacity: 1; }
-      .fade-in-1, .fade-in-2, .fade-in-3 { opacity: 1; }
+      .spring-draw { stroke-dashoffset: 0; opacity: 1; }
     }
   </style>
 
-  <g clip-path="url(#hero-clip-light)">
-    <!-- Base Plate & Swiss Architectural Grid -->
-    <rect x="0" y="0" width="880" height="380" fill="#FAF9F6"/>
-    <rect x="0" y="36" width="880" height="304" fill="url(#grid-light)"/>
-    <rect x="0" y="36" width="880" height="304" fill="url(#grid-major-light)"/>
+  <!-- Hard Directional Offset Shadow of Desk Frame -->
+  <rect x="7" y="7" width="872" height="396" rx="16" fill="#191a2e"/>
 
-    <!-- Top Metadata Header Strip -->
-    <rect x="0" y="0" width="880" height="36" fill="#F2F0EA"/>
-    <line x1="0" y1="36" x2="880" y2="36" stroke="#D4D0C5" stroke-width="1"/>
+  <g clip-path="url(#hero-frame-light)">
+    <!-- Warm Paper Desk Ground + Dot Screen -->
+    <rect x="1" y="1" width="872" height="396" fill="#f3ecdf"/>
+    <rect x="1" y="1" width="872" height="396" fill="url(#paper-dots-light)"/>
 
-    <circle cx="24" cy="18" r="3.5" fill="#FF4D00" class="pulse-dot"/>
-    <text x="36" y="21.5" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="#12151A">DWG-01 // ADITYA HIMAWAN</text>
-    <text x="440" y="21.5" text-anchor="middle" class="mono" font-size="10" letter-spacing="1.4" fill="#7C8594">SCALE 1:1 · GRID 8PX · 60FPS</text>
-    <text x="856" y="21.5" text-anchor="end" class="mono" font-size="10" letter-spacing="1.2" fill="#7C8594">JAKARTA, ID · REV.26</text>
-
-    <!-- Main Column Divider -->
-    <line x1="540" y1="36" x2="540" y2="340" stroke="#D4D0C5" stroke-width="1"/>
-
-    <!-- LEFT COLUMN: Typography + Dimensional Redlines -->
-    <!-- Top Horizontal Dimension Spec Callout -->
-    <g opacity="0.88">
-      <line x1="48" y1="74" x2="48" y2="86" stroke="#FF4D00" stroke-width="1"/>
-      <line x1="488" y1="74" x2="488" y2="86" stroke="#FF4D00" stroke-width="1"/>
-      <line x1="48" y1="80" x2="210" y2="80" stroke="#FF4D00" stroke-width="1" class="draw-redline"/>
-      <line x1="326" y1="80" x2="488" y2="80" stroke="#FF4D00" stroke-width="1" class="draw-redline"/>
-      <text x="268" y="83" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="#FF4D00">440PX · OPTICAL</text>
+    <!-- Top Brand Header Strip -->
+    <g transform="translate(26, 20)">
+      <g transform="scale(0.68)">
+      <defs>
+        <clipPath id="hero-sun-light">
+          <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z"/>
+        </clipPath>
+      </defs>
+      <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" transform="translate(3 3.5)" fill="#191a2e"/>
+      <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" fill="#3d53d6" stroke="#191a2e" stroke-width="2.6"/>
+      <g clip-path="url(#hero-sun-light)">
+        <g class="sun-rays" stroke="#191a2e" stroke-width="2.6" stroke-linecap="round">
+          <line x1="31.0" y1="10.1" x2="31.0" y2="-4.0"/>
+          <line x1="40.7" y1="12.7" x2="48.0" y2="0.1"/>
+          <line x1="47.8" y1="19.8" x2="60.4" y2="12.5"/>
+          <line x1="50.4" y1="29.5" x2="65.0" y2="29.5"/>
+          <line x1="47.8" y1="39.2" x2="60.4" y2="46.5"/>
+          <line x1="40.7" y1="46.3" x2="48.0" y2="58.9"/>
+          <line x1="31.0" y1="48.9" x2="31.0" y2="63.5"/>
+          <line x1="21.3" y1="46.3" x2="14.0" y2="58.9"/>
+          <line x1="14.2" y1="39.2" x2="1.6" y2="46.5"/>
+          <line x1="11.6" y1="29.5" x2="-3.0" y2="29.5"/>
+          <line x1="14.2" y1="19.8" x2="1.6" y2="12.5"/>
+          <line x1="21.3" y1="12.7" x2="14.0" y2="0.1"/>
+        </g>
+      </g>
+      <circle cx="31" cy="29.5" r="16.5" fill="#ffd23f" stroke="#191a2e" stroke-width="2.6"/>
+      <g fill="#191a2e" class="sun-eyes">
+        <rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3"/>
+        <rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3"/>
+      </g>
+      <path d="M23.5 32.5Q31 39.3 38.5 32.5" fill="none" stroke="#191a2e" stroke-width="2.7" stroke-linecap="round"/>
+      <ellipse cx="20.2" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
+      <ellipse cx="41.8" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
+    </g>
+      <!-- Authentic Marker Wordmark -->
+      <g transform="translate(56, 30) scale(1.05) skewX(-9)" fill="none" stroke="#191a2e" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="M0 -1C1.95 -2 3.66 -7 5.37 -10.2C6.83 -8 9.03 -6 9.03 -3.6C9.03 -1.2 6.83 0 4.39 0C2.44 0 1.22 -0.6 0.73 -1.6C1.22 -0.6 2.44 0 4.39 0C6.83 0 8.3 -0.8 10.25 -1L11.25 -1C12.71 -1.6 13.2 -6 13.44 -9.6L13.44 -3.6C13.44 -1 14.91 0 16.86 0C18.81 0 20.28 -1.4 20.52 -4L20.52 -9.8L20.52 -3C20.52 -0.8 21.74 -1 23.45 -1L24.45 -1C25.91 -1.6 26.4 -6 26.64 -9.6L26.64 -1L26.64 -5.6C27.38 -8.6 28.6 -10 30.3 -10C32.26 -10 33.23 -9 33.23 -7L33.23 -3C33.23 -0.8 34.45 -1 36.16 -1L37.16 -1C38.62 -1.6 39.11 -6 39.36 -9.6L39.36 -1L39.36 -5.6C40.09 -8.6 41.31 -10 43.02 -10C44.97 -10 45.94 -9 45.94 -7L45.94 -3C45.94 -0.8 47.16 -1 48.87 -1L49.87 -1C51.34 -1.6 51.82 -6 52.07 -9.6L52.07 -3.6C52.07 -1 53.53 0 55.48 0C57.44 0 58.9 -1.4 59.14 -4L59.14 -9.8L59.14 4.4C59.14 9 56.7 9.6 55 9.6C52.31 9.6 51.58 7.6 53.29 6C55.48 4 58.9 1.6 61.58 -1L62.58 -1C64.54 -2 66.24 -7 67.95 -10.2C69.42 -8 71.61 -6 71.61 -3.6C71.61 -1.2 69.42 0 66.98 0C65.02 0 63.8 -0.6 63.32 -1.6C63.8 -0.6 65.02 0 66.98 0C69.42 0 70.88 -0.8 72.83 -1L73.83 -1C75.3 -1.4 76.27 -6 76.52 -10L76.52 -3C76.52 -0.8 77.98 -1 79.93 -1L80.93 -1C82.64 -1.4 82.64 -9.6 86.18 -10C83.98 -10 82.15 -7.8 82.15 -5C82.15 -2.2 83.98 0 86.18 0C88.37 0 90.2 -2.2 90.2 -5L90.45 -19L90.45 -3C90.45 -0.8 91.67 -1 93.38 -1L94.38 -1C98.52 -2.4 104.14 -4.4 104.14 -7.6C104.14 -9.4 102.43 -10.4 100.23 -10.4C97.06 -10.4 95.35 -7.8 95.35 -5C95.35 -1.8 97.55 0 100.48 0C102.67 0 104.14 -1 105.84 -1"/>
+        <path d="M76.76 -15.2L76.88 -15.3"/>
+      </g>
+      <text x="180" y="29" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="#5f5b6e">BY ADITYA HIMAWAN</text>
     </g>
 
-    <!-- Vertical Cap-Height Redline (Left) -->
-    <g opacity="0.85">
-      <line x1="24" y1="102" x2="36" y2="102" stroke="#FF4D00" stroke-width="1"/>
-      <line x1="24" y1="196" x2="36" y2="196" stroke="#FF4D00" stroke-width="1"/>
-      <line x1="30" y1="102" x2="30" y2="196" stroke="#FF4D00" stroke-width="1" stroke-dasharray="2 2"/>
-      <text x="26" y="153" text-anchor="middle" class="mono" font-size="8.5" fill="#FF4D00" transform="rotate(-90 26 153)">H:94</text>
+    <!-- Top Right Studio Metadata Pill -->
+    <g transform="translate(606, 28)">
+      <rect x="3" y="3" width="236" height="28" rx="14" fill="#191a2e"/>
+      <rect x="0" y="0" width="236" height="28" rx="14" fill="#fffaf1" stroke="#191a2e" stroke-width="1.8"/>
+      <circle cx="16" cy="14" r="4" fill="#ff6a2b" class="live-dot"/>
+      <text x="28" y="17.5" class="mono" font-size="9.5" font-weight="600" letter-spacing="1" fill="#191a2e">SIDE A · JAKARTA, ID · REV.26</text>
     </g>
 
-    <!-- Optical Baseline Guides -->
-    <line x1="44" y1="144" x2="508" y2="144" stroke="#DDD9CE" stroke-width="0.75" stroke-dasharray="3 3"/>
-    <line x1="44" y1="196" x2="508" y2="196" stroke="#DDD9CE" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <!-- LEFT RAISED PAPER-HI SHEET (with hard offset shadow & butter masking tape) -->
+    <g transform="translate(28, 92)">
+      <rect x="6" y="7" width="514" height="274" rx="14" fill="#191a2e"/>
+      <rect x="0" y="0" width="514" height="274" rx="14" fill="#fffaf1" stroke="#191a2e" stroke-width="2"/>
 
-    <!-- Oversized Architectural Display Wordmark -->
-    <g class="fade-in-1">
-      <text x="46" y="144" class="sans" font-size="52" font-weight="800" letter-spacing="-1.8" fill="#12151A">ADITYA</text>
-      <text x="46" y="196" class="sans" font-size="52" font-weight="800" letter-spacing="-1.8" fill="#12151A">HIMAWAN<tspan fill="#FF4D00">.</tspan></text>
+      <!-- Butter Masking Tape pinned at top-left -->
+      <g transform="translate(28, -11) rotate(-3)">
+        <rect x="0" y="0" width="76" height="20" rx="2" fill="#ffd23f" stroke="#191a2e" stroke-width="1.6"/>
+        <line x1="12" y1="6" x2="64" y2="6" stroke="#191a2e" stroke-width="0.8" stroke-opacity="0.22"/>
+      </g>
+
+      <text x="28" y="38" class="mono" font-size="10" font-weight="600" letter-spacing="1.6" fill="#5f5b6e">01 // PAPER IS THE ROOM</text>
+
+      <!-- Display Name -->
+      <text x="26" y="92" class="disp" font-size="44" font-weight="800" letter-spacing="-1.6" fill="#191a2e">Aditya Himawan<tspan fill="#3d53d6">.</tspan></text>
+
+      <!-- Loud Cobalt Role Pill (Paper-Hi on Cobalt = 5.93:1 AA+) -->
+      <g transform="translate(28, 110)">
+        <rect x="3" y="3.5" width="286" height="30" rx="8" fill="#191a2e"/>
+        <rect x="0" y="0" width="286" height="30" rx="8" fill="#3d53d6" stroke="#191a2e" stroke-width="1.8"/>
+        <text x="14" y="19" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="#fffaf1">FRONTEND &amp; DESIGN ENGINEER</text>
+      </g>
+
+      <!-- Human Sunnyside Positioning Copy -->
+      <text x="28" y="174" class="sans" font-size="14.5" font-weight="500" fill="#191a2e">Building product interfaces in React, Next.js &amp; TypeScript.</text>
+      <text x="28" y="196" class="sans" font-size="14" fill="#5f5b6e">Crafting tactile systems, honest motion &amp; thoughtful details.</text>
+
+      <!-- Bottom Sticker & Spec Row -->
+      <line x1="28" y1="220" x2="486" y2="220" stroke="#191a2e" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+      <g transform="translate(28, 234)">
+        <rect x="0" y="0" width="142" height="24" rx="12" fill="#b7e4c7" stroke="#191a2e" stroke-width="1.5"/>
+        <text x="71" y="15.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#191a2e">FAST8 PEOPLE HUB</text>
+        <text x="156" y="15.5" class="mono" font-size="9.5" letter-spacing="1" fill="#5f5b6e">A SYSTEM WITH A FACE · 60FPS</text>
+      </g>
     </g>
 
-    <!-- Role Line -->
-    <g class="fade-in-2">
-      <rect x="48" y="214" width="298" height="24" rx="4" fill="rgba(255, 77, 0, 0.10)" stroke="#FF4D00" stroke-opacity="0.4" stroke-width="1"/>
-      <text x="60" y="230" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="#FF4D00">FRONTEND &amp; DESIGN ENGINEER</text>
+    <!-- RIGHT PINNED SPRING-STUDY PRINT CARD (deliberate -1.2deg editorial tilt) -->
+    <g transform="translate(568, 92) rotate(-1.2 140 136)">
+      <rect x="6" y="7" width="276" height="272" rx="14" fill="#191a2e"/>
+      <rect x="0" y="0" width="276" height="272" rx="14" fill="#fffaf1" stroke="#191a2e" stroke-width="2"/>
+
+      <!-- Pink Masking Tape pinned at top-center -->
+      <g transform="translate(104, -10) rotate(2.5)">
+        <rect x="0" y="0" width="68" height="19" rx="2" fill="#ffb6e1" stroke="#191a2e" stroke-width="1.6"/>
+      </g>
+
+      <text x="18" y="28" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="#191a2e">SPRING STUDY · 01</text>
+      <text x="258" y="28" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="#3d53d6">k=260 · c=24</text>
+
+      <!-- Loud Cobalt Plotter Field -->
+      <rect x="16" y="40" width="244" height="162" rx="10" fill="#3d53d6" stroke="#191a2e" stroke-width="1.8"/>
+      <rect x="16" y="40" width="244" height="162" rx="10" fill="url(#cobalt-dots-light)"/>
+
+      <!-- Subtle Guide Lines inside Cobalt Field -->
+      <line x1="28" y1="72" x2="248" y2="72" stroke="#fffaf1" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="28" y1="186" x2="248" y2="186" stroke="#fffaf1" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="28" y1="54" x2="28" y2="186" stroke="#fffaf1" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Linear Ghost Reference -->
+      <line x1="28" y1="186" x2="248" y2="72" stroke="#fffaf1" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Ease-out Ghost + Animated Spring Curve -->
+      <path d="M 28 186 C 72 72, 108 72, 248 72" fill="none" stroke="#fffaf1" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M 28 186 C 62 60, 92 48, 128 84 C 156 110, 184 64, 214 74 L 248 72" fill="none" stroke="#fffaf1" stroke-opacity="0.25" stroke-width="2.2"/>
+      <path id="ss-spring-light" d="M 28 186 C 62 60, 92 48, 128 84 C 156 110, 184 64, 214 74 L 248 72" fill="none" stroke="#fffaf1" stroke-width="2.8" stroke-linecap="round" class="spring-draw"/>
+
+      <!-- Tangerine Control Handle & Butter Traveling Puck -->
+      <line x1="28" y1="186" x2="62" y2="60" stroke="#ff6a2b" stroke-width="1.5"/>
+      <circle cx="62" cy="60" r="4" fill="#ff6a2b" stroke="#191a2e" stroke-width="1.5"/>
+
+      <circle r="5.5" fill="#ffd23f" stroke="#191a2e" stroke-width="1.8">
+        <animateMotion dur="4.6s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.58;0.78;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
+          <mpath href="#ss-spring-light"/>
+        </animateMotion>
+      </circle>
+
+      <text x="28" y="196" class="mono" font-size="8" fill="#fffaf1" opacity="0.78">t=0.0</text>
+      <text x="248" y="196" text-anchor="end" class="mono" font-size="8" fill="#fffaf1" opacity="0.78">SETTLE · 320MS</text>
+
+      <!-- Synchronized Tactile Butter Motion Rail -->
+      <rect x="16" y="214" width="244" height="42" rx="8" fill="#e9dfcf" stroke="#191a2e" stroke-width="1.5"/>
+      <text x="26" y="229" class="mono" font-size="8" font-weight="600" letter-spacing="0.8" fill="#5f5b6e">HONEST MOTION · TRANSFORM-ONLY</text>
+      <line x1="26" y1="244" x2="248" y2="244" stroke="#191a2e" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="pill-glide">
+        <rect x="26" y="237" width="74" height="14" rx="7" fill="#ffd23f" stroke="#191a2e" stroke-width="1.6"/>
+        <circle cx="91" cy="244" r="2.2" fill="#191a2e"/>
+      </g>
     </g>
 
-    <!-- Editorial Positioning Statement -->
-    <g class="fade-in-3">
-      <text x="48" y="266" class="sans" font-size="14" font-weight="400" fill="#4E5764">Crafting tactile interfaces, motion systems, and</text>
-      <text x="48" y="286" class="sans" font-size="14" font-weight="400" fill="#4E5764">developer tools where engineering meets precision.</text>
-    </g>
-
-    <!-- Bottom Left Micro-Spec Tags -->
-    <g>
-      <text x="48" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="#7C8594">S1: DESIGN SYSTEMS</text>
-      <text x="192" y="320" class="mono" font-size="9.5" fill="#D4D0C5">/</text>
-      <text x="208" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="#7C8594">S2: MOTION</text>
-      <text x="294" y="320" class="mono" font-size="9.5" fill="#D4D0C5">/</text>
-      <text x="310" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="#7C8594">S3: WEB &amp; NATIVE</text>
-    </g>
-
-    <!-- RIGHT COLUMN: Living Motion Curve & Spring Plotter -->
-    <text x="566" y="64" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="#12151A">FIG 1.1 · MOTION CURVE</text>
-    <text x="850" y="64" text-anchor="end" class="mono" font-size="9.5" fill="#FF4D00">0.22, 1, 0.36, 1</text>
-
-    <!-- Plotter Frame -->
-    <rect x="566" y="80" width="284" height="190" rx="6" fill="#F2F0EA" stroke="#D4D0C5" stroke-width="1"/>
-
-    <!-- Plotter Inner Coordinate Grid (x=578..818, y=102..254) -->
-    <g stroke="#DDD9CE" stroke-width="0.75">
-      <line x1="578" y1="102" x2="818" y2="102"/>
-      <line x1="578" y1="140" x2="818" y2="140" stroke-dasharray="2 3"/>
-      <line x1="578" y1="178" x2="818" y2="178" stroke-dasharray="2 3"/>
-      <line x1="578" y1="216" x2="818" y2="216" stroke-dasharray="2 3"/>
-      <line x1="578" y1="254" x2="818" y2="254"/>
-
-      <line x1="578" y1="102" x2="578" y2="254"/>
-      <line x1="638" y1="102" x2="638" y2="254" stroke-dasharray="2 3"/>
-      <line x1="698" y1="102" x2="698" y2="254" stroke-dasharray="2 3"/>
-      <line x1="758" y1="102" x2="758" y2="254" stroke-dasharray="2 3"/>
-      <line x1="818" y1="102" x2="818" y2="254"/>
-    </g>
-
-    <!-- Linear Diagonal Reference -->
-    <line x1="578" y1="254" x2="818" y2="102" stroke="#D4D0C5" stroke-width="1" stroke-dasharray="4 4"/>
-
-    <!-- Secondary Ghost Spring Curve -->
-    <path d="M 578 254 C 618 102, 650 86, 694 106 C 730 122, 760 98, 818 102" fill="none" stroke="#7C8594" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="3 3"/>
-
-    <!-- Bezier Control Handles -->
-    <line x1="578" y1="254" x2="630.8" y2="102" stroke="#FF4D00" stroke-width="1" stroke-opacity="0.5"/>
-    <line x1="818" y1="102" x2="664.4" y2="102" stroke="#FF4D00" stroke-width="1" stroke-opacity="0.5"/>
-    <circle cx="630.8" cy="102" r="3" fill="#F2F0EA" stroke="#FF4D00" stroke-width="1.5"/>
-    <circle cx="664.4" cy="102" r="3" fill="#F2F0EA" stroke="#FF4D00" stroke-width="1.5"/>
-
-    <!-- Primary Cubic-Bezier Curve (Ghost + Animated Draw) -->
-    <path d="M 578 254 C 630.8 102, 664.4 102, 818 102" fill="none" stroke="#FF4D00" stroke-width="2" stroke-opacity="0.22"/>
-    <path id="bezier-path-light" d="M 578 254 C 630.8 102, 664.4 102, 818 102" fill="none" stroke="url(#curve-fade-light)" stroke-width="2.4" stroke-linecap="round" class="draw-curve"/>
-
-    <!-- Traveling Puck on Exact Bezier Curve (SMIL animateMotion) -->
-    <circle r="7" fill="rgba(255, 77, 0, 0.28)">
-      <animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.74;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
-        <mpath href="#bezier-path-light"/>
-      </animateMotion>
-    </circle>
-    <circle r="3.6" fill="#FF4D00" stroke="#FAF9F6" stroke-width="1.5">
-      <animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.74;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
-        <mpath href="#bezier-path-light"/>
-      </animateMotion>
-    </circle>
-
-    <!-- Start / End Anchor Nodes -->
-    <circle cx="578" cy="254" r="3" fill="#12151A"/>
-    <circle cx="818" cy="102" r="3" fill="#12151A"/>
-    <circle cx="818" cy="102" r="6" fill="none" stroke="#FF4D00" stroke-width="1" class="handle-ring"/>
-
-    <!-- Plotter Axis Micro-Labels -->
-    <text x="580" y="96" class="mono" font-size="8.5" fill="#7C8594">y=1.0</text>
-    <text x="818" y="266" text-anchor="end" class="mono" font-size="8.5" fill="#7C8594">t=1.0s</text>
-    <text x="580" y="266" class="mono" font-size="8.5" fill="#7C8594">0.0</text>
-    <text x="826" y="105" class="mono" font-size="8.5" fill="#FF4D00">P3</text>
-
-    <!-- Synchronized Live Motion Preview Rail -->
-    <rect x="566" y="282" width="284" height="40" rx="6" fill="#F2F0EA" stroke="#D4D0C5" stroke-width="1"/>
-    <text x="578" y="297" class="mono" font-size="8.5" letter-spacing="0.9" fill="#7C8594">LIVE PREVIEW · EASE-OUT-EXPO · 320MS</text>
-    <line x1="578" y1="311" x2="838" y2="311" stroke="#D4D0C5" stroke-width="2" stroke-linecap="round"/>
-    <g class="pill-glide">
-      <rect x="578" y="305" width="84" height="12" rx="6" fill="#FF4D00"/>
-      <circle cx="654" cy="311" r="2" fill="#FAF9F6"/>
-    </g>
-
-    <!-- Bottom Telemetry Strip -->
-    <rect x="0" y="340" width="880" height="40" fill="#F2F0EA"/>
-    <line x1="0" y1="340" x2="880" y2="340" stroke="#D4D0C5" stroke-width="1"/>
-    <line x1="36" y1="340" x2="36" y2="346" stroke="#FF4D00" stroke-width="2" class="scan-tick"/>
-
-    <text x="24" y="364" class="mono" font-size="10" letter-spacing="1" fill="#4E5764">FAST8 PEOPLE HUB</text>
-    <text x="172" y="364" class="mono" font-size="10" fill="#D4D0C5">·</text>
-    <text x="188" y="364" class="mono" font-size="10" letter-spacing="1" fill="#7C8594">ADITYAHIMAONE.SPACE</text>
-    <text x="856" y="364" text-anchor="end" class="mono" font-size="10" letter-spacing="1" fill="#7C8594">TRANSFORM-ONLY · WCAG AA · OKLCH</text>
-
-    <!-- Outer Hairline Border & Corner Registration Marks -->
-    <rect x="0.5" y="0.5" width="879" height="379" rx="10" fill="none" stroke="#D4D0C5" stroke-width="1"/>
-    <line x1="8" y1="12" x2="16" y2="12" stroke="#7C8594" stroke-width="1"/>
-    <line x1="12" y1="8" x2="12" y2="16" stroke="#7C8594" stroke-width="1"/>
-    <line x1="864" y1="12" x2="872" y2="12" stroke="#7C8594" stroke-width="1"/>
-    <line x1="868" y1="8" x2="868" y2="16" stroke="#7C8594" stroke-width="1"/>
-    <line x1="8" y1="368" x2="16" y2="368" stroke="#7C8594" stroke-width="1"/>
-    <line x1="12" y1="364" x2="12" y2="372" stroke="#7C8594" stroke-width="1"/>
-    <line x1="864" y1="368" x2="872" y2="368" stroke="#7C8594" stroke-width="1"/>
-    <line x1="868" y1="364" x2="868" y2="372" stroke="#7C8594" stroke-width="1"/>
+    <!-- Outer Ink Frame -->
+    <rect x="1" y="1" width="872" height="396" rx="16" fill="none" stroke="#191a2e" stroke-width="2"/>
   </g>
 </svg>

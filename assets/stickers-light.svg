@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="880" height="240" viewBox="0 0 880 240" role="img" aria-label="Peel Here — Craft Principles &amp; Toolchain Sticker Sheet">
+  <defs>
+    <pattern id="sticker-dots-light" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.2" fill="#191a2e" fill-opacity="0.10"/>
+    </pattern>
+    <clipPath id="sticker-frame-light">
+      <rect x="1" y="1" width="872" height="232" rx="16"/>
+    </clipPath>
+  </defs>
+  <style>
+    .disp { font-family: 'Syne', 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+    .mono { font-family: 'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace; }
+    .sticker-bob {
+      animation: bobGentle 5s ease-in-out infinite;
+    }
+    @keyframes bobGentle {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-2.2px); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      * { animation: none !important; }
+    }
+  </style>
+
+  <rect x="7" y="7" width="872" height="232" rx="16" fill="#191a2e"/>
+  <g clip-path="url(#sticker-frame-light)">
+    <rect x="1" y="1" width="872" height="232" fill="#e9dfcf"/>
+    <rect x="1" y="1" width="872" height="232" fill="url(#sticker-dots-light)"/>
+
+    <!-- Top Strip -->
+    <text x="26" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="#191a2e">02 // PEEL HERE — CRAFT &amp; TOOLCHAIN</text>
+    <text x="850" y="30" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.2" fill="#5f5b6e">DIE-CUT SPECIMEN SHEET</text>
+    <line x1="26" y1="40" x2="850" y2="40" stroke="#191a2e" stroke-opacity="0.25" stroke-width="1.2"/>
+
+    
+    <g transform="translate(26, 58) rotate(-1.8 128 32)">
+      <g class="sticker-bob" style="animation-delay: 0s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#3d53d6" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#fffaf1" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#fffaf1">01</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#fffaf1">Motion Physics</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#fffaf1" opacity="0.86">GSAP · Springs · 60fps</text>
+      </g>
+    </g>
+    <g transform="translate(306, 56) rotate(1.4 128 32)">
+      <g class="sticker-bob" style="animation-delay: 0.5s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#ffd23f" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#191a2e" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#191a2e">02</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#191a2e">Optical Craft</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#191a2e" opacity="0.78">Concentric radii · 8px grid</text>
+      </g>
+    </g>
+    <g transform="translate(586, 58) rotate(-1.2 128 32)">
+      <g class="sticker-bob" style="animation-delay: 1.0s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#b7e4c7" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#191a2e" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#191a2e">03</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#191a2e">Design Systems</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#191a2e" opacity="0.78">Tokens · Figma · WCAG AA</text>
+      </g>
+    </g>
+    <g transform="translate(26, 144) rotate(1.3 128 32)">
+      <g class="sticker-bob" style="animation-delay: 1.5s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#ffb6e1" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#191a2e" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#191a2e">04</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#191a2e">Interface</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#191a2e" opacity="0.78">React · Next.js · TypeScript</text>
+      </g>
+    </g>
+    <g transform="translate(306, 146) rotate(-1.5 128 32)">
+      <g class="sticker-bob" style="animation-delay: 2.0s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#a9c8ff" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#191a2e" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#191a2e">05</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#191a2e">Systems</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#191a2e" opacity="0.78">Rust · Go · Vite · SQLite</text>
+      </g>
+    </g>
+    <g transform="translate(586, 144) rotate(1.1 128 32)">
+      <g class="sticker-bob" style="animation-delay: 2.5s;">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="#191a2e"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="#fffaf1" stroke="#191a2e" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="#191a2e" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="#191a2e">06</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="#191a2e">Printed Edges</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="#191a2e" opacity="0.78">Tactile UI · Zero AI slop</text>
+      </g>
+    </g>
+
+    <rect x="1" y="1" width="872" height="232" rx="16" fill="none" stroke="#191a2e" stroke-width="2"/>
+  </g>
+</svg>

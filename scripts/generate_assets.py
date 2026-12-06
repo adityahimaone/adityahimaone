@@ -1,11 +1,14 @@
 #!/usr/bin/env python3
 """
-Generate Precision Design-Engineering Spec SVG plates (Dark & Light modes)
+Generate Sunnyside × adityahimaone.space animated SVG plates (Dark & Light modes)
 for github.com/adityahimaone.
 
-Zero external dependencies — Python 3 stdlib only.
-All animations use pure CSS @keyframes + SMIL (GitHub <img> compatible)
-and respect prefers-reduced-motion.
+Faithful to Sunnyside design.md, sunnyside-print, and sunnyside-thumbnail:
+- Warm paper (#f3ecdf / #fffaf1) & dark studio paper (#16191b / #1e2227)
+- Hard directional ink offset shadows, 2px outlines, dot screens, masking tape
+- Authentic die-cut Sun mark & single-stroke marker wordmark from adityahimaone/sunnyside
+- Generated Sleeves (flat ground, dot screen, arc ring, 3-char shout, single animated ornament)
+- Zero external dependencies (Python 3 stdlib only), full prefers-reduced-motion support.
 """
 
 from pathlib import Path
@@ -15,703 +18,541 @@ ASSETS = ROOT / "assets"
 ASSETS.mkdir(parents=True, exist_ok=True)
 
 THEMES = {
-    "dark": {
-        "bg": "#0D1117",
-        "surface": "#11161F",
-        "surface_alt": "#161C26",
-        "grid": "#1C2430",
-        "grid_strong": "#263040",
-        "border": "#2A3444",
-        "ink": "#F0F4F8",
-        "ink_sec": "#9AA5B4",
-        "ink_muted": "#647082",
-        "accent": "#FF5A1F",
-        "accent_soft": "rgba(255, 90, 31, 0.14)",
-        "accent_glow": "rgba(255, 90, 31, 0.35)",
-        "redline": "#FF5A1F",
-        "glass_fill": "rgba(240, 244, 248, 0.06)",
-        "glass_stroke": "rgba(240, 244, 248, 0.22)",
-    },
     "light": {
-        "bg": "#FFFFFF",
-        "surface": "#FAF9F6",
-        "surface_alt": "#F2F0EA",
-        "grid": "#ECE9E1",
-        "grid_strong": "#DDD9CE",
-        "border": "#D4D0C5",
-        "ink": "#12151A",
-        "ink_sec": "#4E5764",
-        "ink_muted": "#7C8594",
-        "accent": "#FF4D00",
-        "accent_soft": "rgba(255, 77, 0, 0.10)",
-        "accent_glow": "rgba(255, 77, 0, 0.28)",
-        "redline": "#FF4D00",
-        "glass_fill": "rgba(18, 21, 26, 0.04)",
-        "glass_stroke": "rgba(18, 21, 26, 0.18)",
+        "paper": "#f3ecdf",
+        "paper_hi": "#fffaf1",
+        "paper_lo": "#e9dfcf",
+        "ink": "#191a2e",
+        "outline": "#191a2e",
+        "shadow": "#191a2e",
+        "muted": "#5f5b6e",
+        "cobalt": "#3d53d6",
+        "cobalt_ink": "#2c3cae",
+        "cobalt_wash": "#e8ebff",
+        "tangerine": "#ff6a2b",
+        "butter": "#ffd23f",
+        "pink": "#ffb6e1",
+        "mint": "#b7e4c7",
+        "sky": "#a9c8ff",
+        "dot_color": "#191a2e",
+        "dot_opacity": "0.10",
+        "on_cobalt": "#fffaf1",
+        "on_sticker": "#191a2e",
+    },
+    "dark": {
+        "paper": "#16191b",
+        "paper_hi": "#1e2227",
+        "paper_lo": "#111417",
+        "ink": "#f3ecdf",
+        "outline": "#383e4a",
+        "shadow": "#090b0d",
+        "muted": "#a19cae",
+        "cobalt": "#465ee8",
+        "cobalt_ink": "#3146c4",
+        "cobalt_wash": "#22294a",
+        "tangerine": "#ff6a2b",
+        "butter": "#ffd23f",
+        "pink": "#ffb6e1",
+        "mint": "#b7e4c7",
+        "sky": "#a9c8ff",
+        "dot_color": "#f3ecdf",
+        "dot_opacity": "0.08",
+        "on_cobalt": "#fffaf1",
+        "on_sticker": "#191a2e",
     },
 }
 
-FONT_SANS = "'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif"
-FONT_MONO = "'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace"
+FONT_DISPLAY = "'Syne', 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif"
+FONT_SANS = "'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif"
+FONT_MONO = "'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace"
+
+# Authentic Sunnyside single-stroke marker wordmark path from adityahimaone/sunnyside/public/brand/sunnyside-wordmark.svg
+SUNNYSIDE_WORDMARK_PATH = (
+    "M0 -1C1.95 -2 3.66 -7 5.37 -10.2C6.83 -8 9.03 -6 9.03 -3.6C9.03 -1.2 6.83 0 4.39 0"
+    "C2.44 0 1.22 -0.6 0.73 -1.6C1.22 -0.6 2.44 0 4.39 0C6.83 0 8.3 -0.8 10.25 -1L11.25 -1"
+    "C12.71 -1.6 13.2 -6 13.44 -9.6L13.44 -3.6C13.44 -1 14.91 0 16.86 0C18.81 0 20.28 -1.4 20.52 -4"
+    "L20.52 -9.8L20.52 -3C20.52 -0.8 21.74 -1 23.45 -1L24.45 -1C25.91 -1.6 26.4 -6 26.64 -9.6"
+    "L26.64 -1L26.64 -5.6C27.38 -8.6 28.6 -10 30.3 -10C32.26 -10 33.23 -9 33.23 -7L33.23 -3"
+    "C33.23 -0.8 34.45 -1 36.16 -1L37.16 -1C38.62 -1.6 39.11 -6 39.36 -9.6L39.36 -1L39.36 -5.6"
+    "C40.09 -8.6 41.31 -10 43.02 -10C44.97 -10 45.94 -9 45.94 -7L45.94 -3C45.94 -0.8 47.16 -1 48.87 -1"
+    "L49.87 -1C51.34 -1.6 51.82 -6 52.07 -9.6L52.07 -3.6C52.07 -1 53.53 0 55.48 0C57.44 0 58.9 -1.4 59.14 -4"
+    "L59.14 -9.8L59.14 4.4C59.14 9 56.7 9.6 55 9.6C52.31 9.6 51.58 7.6 53.29 6C55.48 4 58.9 1.6 61.58 -1"
+    "L62.58 -1C64.54 -2 66.24 -7 67.95 -10.2C69.42 -8 71.61 -6 71.61 -3.6C71.61 -1.2 69.42 0 66.98 0"
+    "C65.02 0 63.8 -0.6 63.32 -1.6C63.8 -0.6 65.02 0 66.98 0C69.42 0 70.88 -0.8 72.83 -1L73.83 -1"
+    "C75.3 -1.4 76.27 -6 76.52 -10L76.52 -3C76.52 -0.8 77.98 -1 79.93 -1L80.93 -1"
+    "C82.64 -1.4 82.64 -9.6 86.18 -10C83.98 -10 82.15 -7.8 82.15 -5C82.15 -2.2 83.98 0 86.18 0"
+    "C88.37 0 90.2 -2.2 90.2 -5L90.45 -19L90.45 -3C90.45 -0.8 91.67 -1 93.38 -1L94.38 -1"
+    "C98.52 -2.4 104.14 -4.4 104.14 -7.6C104.14 -9.4 102.43 -10.4 100.23 -10.4C97.06 -10.4 95.35 -7.8 95.35 -5"
+    "C95.35 -1.8 97.55 0 100.48 0C102.67 0 104.14 -1 105.84 -1"
+)
 
 
-def registration_marks(w: int, h: int, color: str, inset: int = 10, size: int = 6) -> str:
-    pts = [
-        (inset, inset),
-        (w - inset, inset),
-        (inset, h - inset),
-        (w - inset, h - inset),
-    ]
-    lines = []
-    for x, y in pts:
-        lines.append(
-            f'<line x1="{x - size}" y1="{y}" x2="{x + size}" y2="{y}" stroke="{color}" stroke-width="1"/>'
-        )
-        lines.append(
-            f'<line x1="{x}" y1="{y - size}" x2="{x}" y2="{y + size}" stroke="{color}" stroke-width="1"/>'
-        )
-    return "\n    ".join(lines)
+def sun_mark_svg(clip_id: str, scale: float = 0.72) -> str:
+    """Authentic die-cut Sunnyside sun sticker with slowly rotating rays & gentle blinking eyes."""
+    return f'''<g transform="scale({scale})">
+      <defs>
+        <clipPath id="{clip_id}">
+          <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z"/>
+        </clipPath>
+      </defs>
+      <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" transform="translate(3 3.5)" fill="#191a2e"/>
+      <path d="M19 3H45A16 16 0 0 1 61 19V45A16 16 0 0 1 45 61H19A16 16 0 0 1 3 45V19A16 16 0 0 1 19 3Z" fill="#3d53d6" stroke="#191a2e" stroke-width="2.6"/>
+      <g clip-path="url(#{clip_id})">
+        <g class="sun-rays" stroke="#191a2e" stroke-width="2.6" stroke-linecap="round">
+          <line x1="31.0" y1="10.1" x2="31.0" y2="-4.0"/>
+          <line x1="40.7" y1="12.7" x2="48.0" y2="0.1"/>
+          <line x1="47.8" y1="19.8" x2="60.4" y2="12.5"/>
+          <line x1="50.4" y1="29.5" x2="65.0" y2="29.5"/>
+          <line x1="47.8" y1="39.2" x2="60.4" y2="46.5"/>
+          <line x1="40.7" y1="46.3" x2="48.0" y2="58.9"/>
+          <line x1="31.0" y1="48.9" x2="31.0" y2="63.5"/>
+          <line x1="21.3" y1="46.3" x2="14.0" y2="58.9"/>
+          <line x1="14.2" y1="39.2" x2="1.6" y2="46.5"/>
+          <line x1="11.6" y1="29.5" x2="-3.0" y2="29.5"/>
+          <line x1="14.2" y1="19.8" x2="1.6" y2="12.5"/>
+          <line x1="21.3" y1="12.7" x2="14.0" y2="0.1"/>
+        </g>
+      </g>
+      <circle cx="31" cy="29.5" r="16.5" fill="#ffd23f" stroke="#191a2e" stroke-width="2.6"/>
+      <g fill="#191a2e" class="sun-eyes">
+        <rect x="24.2" y="24.5" width="2.6" height="6.4" rx="1.3"/>
+        <rect x="35.2" y="24.5" width="2.6" height="6.4" rx="1.3"/>
+      </g>
+      <path d="M23.5 32.5Q31 39.3 38.5 32.5" fill="none" stroke="#191a2e" stroke-width="2.7" stroke-linecap="round"/>
+      <ellipse cx="20.2" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
+      <ellipse cx="41.8" cy="31.7" rx="3.2" ry="2.1" fill="#ff6a2b" opacity=".55"/>
+    </g>'''
 
 
 def build_hero(t: dict, mode: str) -> str:
-    w, h = 880, 380
-    # Bezier curve plot box: x=578..818 (240px), y=102..254 (152px)
-    # Curve cubic-bezier(0.22, 1, 0.36, 1) mapped into box:
-    # Start (578, 254), CP1 (578 + 0.22*240 = 630.8, 102), CP2 (578 + 0.36*240 = 664.4, 102), End (818, 102)
-    curve_d = "M 578 254 C 630.8 102, 664.4 102, 818 102"
-    # Second spring-like overshoot ghost curve for layered craft depth
-    spring_d = "M 578 254 C 618 102, 650 86, 694 106 C 730 122, 760 98, 818 102"
+    w, h = 880, 404
+    # Spring curve inside right Cobalt card (x=594..826, y=144..266)
+    spring_d = "M 598 258 C 632 146, 666 132, 706 168 C 736 194, 766 154, 796 162 L 826 160"
+    ease_d = "M 598 258 C 646 156, 682 156, 826 156"
 
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Aditya Himawan — Frontend Engineer &amp; Design Engineer">
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Sunnyside Studio — Aditya Himawan, Frontend &amp; Design Engineer">
   <defs>
-    <pattern id="grid-{mode}" width="20" height="20" patternUnits="userSpaceOnUse">
-      <path d="M 20 0 L 0 0 0 20" fill="none" stroke="{t['grid']}" stroke-width="0.75"/>
+    <pattern id="paper-dots-{mode}" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="12" cy="12" r="1.3" fill="{t['dot_color']}" fill-opacity="{t['dot_opacity']}"/>
     </pattern>
-    <pattern id="grid-major-{mode}" width="100" height="100" patternUnits="userSpaceOnUse">
-      <path d="M 100 0 L 0 0 0 100" fill="none" stroke="{t['grid_strong']}" stroke-width="0.85"/>
+    <pattern id="cobalt-dots-{mode}" width="18" height="18" patternUnits="userSpaceOnUse">
+      <circle cx="9" cy="9" r="1.2" fill="#fffaf1" fill-opacity="0.16"/>
     </pattern>
-    <linearGradient id="curve-fade-{mode}" x1="0%" y1="100%" x2="100%" y2="0%">
-      <stop offset="0%" stop-color="{t['accent']}" stop-opacity="0.35"/>
-      <stop offset="100%" stop-color="{t['accent']}" stop-opacity="1"/>
-    </linearGradient>
-    <clipPath id="hero-clip-{mode}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+    <clipPath id="hero-frame-{mode}">
+      <rect x="1" y="1" width="{w - 8}" height="{h - 8}" rx="16"/>
     </clipPath>
   </defs>
 
   <style>
+    .disp {{ font-family: {FONT_DISPLAY}; }}
     .sans {{ font-family: {FONT_SANS}; }}
     .mono {{ font-family: {FONT_MONO}; }}
-    .draw-redline {{
-      stroke-dasharray: 460;
-      stroke-dashoffset: 0;
-      animation: pulseRedline 4.4s ease-in-out infinite;
+    .sun-rays {{
+      transform-origin: 31px 29.5px;
+      animation: spinRays 28s linear infinite;
     }}
-    .draw-curve {{
-      stroke-dasharray: 340;
-      stroke-dashoffset: 340;
-      animation: drawCurve 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    .sun-eyes {{
+      transform-origin: 31px 27.7px;
+      animation: blinkEyes 5.2s ease-in-out infinite;
     }}
-    .pulse-dot {{
-      animation: pulseBeacon 2.4s ease-in-out infinite;
-      transform-origin: center;
+    .spring-draw {{
+      stroke-dasharray: 320;
+      stroke-dashoffset: 320;
+      animation: drawSpring 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }}
     .pill-glide {{
-      animation: glidePill 4.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+      animation: glideButter 4.6s cubic-bezier(0.22, 1, 0.36, 1) infinite;
     }}
-    .scan-tick {{
-      animation: scanRuler 9s linear infinite;
+    .live-dot {{
+      animation: pulseLive 2.4s ease-in-out infinite;
     }}
-    .handle-ring {{
-      animation: ringBreathe 3.2s ease-in-out infinite;
+    @keyframes spinRays {{
+      from {{ transform: rotate(0deg); }}
+      to {{ transform: rotate(360deg); }}
     }}
-    .fade-in-1 {{ opacity: 1; }}
-    .fade-in-2 {{ opacity: 1; }}
-    .fade-in-3 {{ opacity: 1; }}
-
-    @keyframes pulseRedline {{
-      0%, 100% {{ opacity: 0.9; }}
-      50% {{ opacity: 0.45; }}
+    @keyframes blinkEyes {{
+      0%, 44%, 50%, 100% {{ transform: scaleY(1); }}
+      47% {{ transform: scaleY(0.12); }}
     }}
-    @keyframes drawCurve {{
-      0% {{ stroke-dashoffset: 340; opacity: 0.4; }}
-      18% {{ stroke-dashoffset: 0; opacity: 1; }}
+    @keyframes drawSpring {{
+      0% {{ stroke-dashoffset: 320; opacity: 0.4; }}
+      22% {{ stroke-dashoffset: 0; opacity: 1; }}
       82% {{ stroke-dashoffset: 0; opacity: 1; }}
-      100% {{ stroke-dashoffset: -340; opacity: 0.25; }}
+      100% {{ stroke-dashoffset: -320; opacity: 0.3; }}
     }}
-    @keyframes pulseBeacon {{
+    @keyframes glideButter {{
+      0%, 8% {{ transform: translateX(0px); }}
+      58%, 76% {{ transform: translateX(148px); }}
+      100% {{ transform: translateX(0px); }}
+    }}
+    @keyframes pulseLive {{
       0%, 100% {{ opacity: 1; }}
       50% {{ opacity: 0.35; }}
     }}
-    @keyframes glidePill {{
-      0%, 8% {{ transform: translateX(0px); }}
-      58%, 74% {{ transform: translateX(176px); }}
-      100% {{ transform: translateX(0px); }}
-    }}
-    @keyframes scanRuler {{
-      0% {{ transform: translateX(0px); opacity: 0; }}
-      6% {{ opacity: 1; }}
-      94% {{ opacity: 1; }}
-      100% {{ transform: translateX(808px); opacity: 0; }}
-    }}
-    @keyframes ringBreathe {{
-      0%, 100% {{ r: 6; opacity: 0.45; }}
-      50% {{ r: 9; opacity: 0.12; }}
-    }}
-    @keyframes fadeUp {{
-      from {{ opacity: 0; transform: translateY(6px); }}
-      to {{ opacity: 1; transform: translateY(0); }}
-    }}
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; }}
-      .draw-redline, .draw-curve {{ stroke-dashoffset: 0; opacity: 1; }}
-      .fade-in-1, .fade-in-2, .fade-in-3 {{ opacity: 1; }}
+      .spring-draw {{ stroke-dashoffset: 0; opacity: 1; }}
     }}
   </style>
 
-  <g clip-path="url(#hero-clip-{mode})">
-    <!-- Base Plate & Swiss Architectural Grid -->
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['surface']}"/>
-    <rect x="0" y="36" width="{w}" height="{h - 76}" fill="url(#grid-{mode})"/>
-    <rect x="0" y="36" width="{w}" height="{h - 76}" fill="url(#grid-major-{mode})"/>
+  <!-- Hard Directional Offset Shadow of Desk Frame -->
+  <rect x="7" y="7" width="{w - 8}" height="{h - 8}" rx="16" fill="{t['shadow']}"/>
 
-    <!-- Top Metadata Header Strip -->
-    <rect x="0" y="0" width="{w}" height="36" fill="{t['surface_alt']}"/>
-    <line x1="0" y1="36" x2="{w}" y2="36" stroke="{t['border']}" stroke-width="1"/>
+  <g clip-path="url(#hero-frame-{mode})">
+    <!-- Warm Paper Desk Ground + Dot Screen -->
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" fill="{t['paper']}"/>
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" fill="url(#paper-dots-{mode})"/>
 
-    <circle cx="24" cy="18" r="3.5" fill="{t['accent']}" class="pulse-dot"/>
-    <text x="36" y="21.5" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">DWG-01 // ADITYA HIMAWAN</text>
-    <text x="440" y="21.5" text-anchor="middle" class="mono" font-size="10" letter-spacing="1.4" fill="{t['ink_muted']}">SCALE 1:1 · GRID 8PX · 60FPS</text>
-    <text x="856" y="21.5" text-anchor="end" class="mono" font-size="10" letter-spacing="1.2" fill="{t['ink_muted']}">JAKARTA, ID · REV.26</text>
-
-    <!-- Main Column Divider -->
-    <line x1="540" y1="36" x2="540" y2="340" stroke="{t['border']}" stroke-width="1"/>
-
-    <!-- LEFT COLUMN: Typography + Dimensional Redlines -->
-    <!-- Top Horizontal Dimension Spec Callout -->
-    <g opacity="0.88">
-      <line x1="48" y1="74" x2="48" y2="86" stroke="{t['redline']}" stroke-width="1"/>
-      <line x1="488" y1="74" x2="488" y2="86" stroke="{t['redline']}" stroke-width="1"/>
-      <line x1="48" y1="80" x2="210" y2="80" stroke="{t['redline']}" stroke-width="1" class="draw-redline"/>
-      <line x1="326" y1="80" x2="488" y2="80" stroke="{t['redline']}" stroke-width="1" class="draw-redline"/>
-      <text x="268" y="83" text-anchor="middle" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.2" fill="{t['redline']}">440PX · OPTICAL</text>
+    <!-- Top Brand Header Strip -->
+    <g transform="translate(26, 20)">
+      {sun_mark_svg(f"hero-sun-{mode}", scale=0.68)}
+      <!-- Authentic Marker Wordmark -->
+      <g transform="translate(56, 30) scale(1.05) skewX(-9)" fill="none" stroke="{t['ink']}" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round">
+        <path d="{SUNNYSIDE_WORDMARK_PATH}"/>
+        <path d="M76.76 -15.2L76.88 -15.3"/>
+      </g>
+      <text x="180" y="29" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.4" fill="{t['muted']}">BY ADITYA HIMAWAN</text>
     </g>
 
-    <!-- Vertical Cap-Height Redline (Left) -->
-    <g opacity="0.85">
-      <line x1="24" y1="102" x2="36" y2="102" stroke="{t['redline']}" stroke-width="1"/>
-      <line x1="24" y1="196" x2="36" y2="196" stroke="{t['redline']}" stroke-width="1"/>
-      <line x1="30" y1="102" x2="30" y2="196" stroke="{t['redline']}" stroke-width="1" stroke-dasharray="2 2"/>
-      <text x="26" y="153" text-anchor="middle" class="mono" font-size="8.5" fill="{t['redline']}" transform="rotate(-90 26 153)">H:94</text>
+    <!-- Top Right Studio Metadata Pill -->
+    <g transform="translate(606, 28)">
+      <rect x="3" y="3" width="236" height="28" rx="14" fill="{t['shadow']}"/>
+      <rect x="0" y="0" width="236" height="28" rx="14" fill="{t['paper_hi']}" stroke="{t['outline']}" stroke-width="1.8"/>
+      <circle cx="16" cy="14" r="4" fill="{t['tangerine']}" class="live-dot"/>
+      <text x="28" y="17.5" class="mono" font-size="9.5" font-weight="600" letter-spacing="1" fill="{t['ink']}">SIDE A · JAKARTA, ID · REV.26</text>
     </g>
 
-    <!-- Optical Baseline Guides -->
-    <line x1="44" y1="144" x2="508" y2="144" stroke="{t['grid_strong']}" stroke-width="0.75" stroke-dasharray="3 3"/>
-    <line x1="44" y1="196" x2="508" y2="196" stroke="{t['grid_strong']}" stroke-width="0.75" stroke-dasharray="3 3"/>
+    <!-- LEFT RAISED PAPER-HI SHEET (with hard offset shadow & butter masking tape) -->
+    <g transform="translate(28, 92)">
+      <rect x="6" y="7" width="514" height="274" rx="14" fill="{t['shadow']}"/>
+      <rect x="0" y="0" width="514" height="274" rx="14" fill="{t['paper_hi']}" stroke="{t['outline']}" stroke-width="2"/>
 
-    <!-- Oversized Architectural Display Wordmark -->
-    <g class="fade-in-1">
-      <text x="46" y="144" class="sans" font-size="52" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">ADITYA</text>
-      <text x="46" y="196" class="sans" font-size="52" font-weight="800" letter-spacing="-1.8" fill="{t['ink']}">HIMAWAN<tspan fill="{t['accent']}">.</tspan></text>
+      <!-- Butter Masking Tape pinned at top-left -->
+      <g transform="translate(28, -11) rotate(-3)">
+        <rect x="0" y="0" width="76" height="20" rx="2" fill="{t['butter']}" stroke="#191a2e" stroke-width="1.6"/>
+        <line x1="12" y1="6" x2="64" y2="6" stroke="#191a2e" stroke-width="0.8" stroke-opacity="0.22"/>
+      </g>
+
+      <text x="28" y="38" class="mono" font-size="10" font-weight="600" letter-spacing="1.6" fill="{t['muted']}">01 // PAPER IS THE ROOM</text>
+
+      <!-- Display Name -->
+      <text x="26" y="92" class="disp" font-size="44" font-weight="800" letter-spacing="-1.6" fill="{t['ink']}">Aditya Himawan<tspan fill="{t['cobalt']}">.</tspan></text>
+
+      <!-- Loud Cobalt Role Pill (Paper-Hi on Cobalt = 5.93:1 AA+) -->
+      <g transform="translate(28, 110)">
+        <rect x="3" y="3.5" width="286" height="30" rx="8" fill="{t['shadow']}"/>
+        <rect x="0" y="0" width="286" height="30" rx="8" fill="{t['cobalt']}" stroke="#191a2e" stroke-width="1.8"/>
+        <text x="14" y="19" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{t['on_cobalt']}">FRONTEND &amp; DESIGN ENGINEER</text>
+      </g>
+
+      <!-- Human Sunnyside Positioning Copy -->
+      <text x="28" y="174" class="sans" font-size="14.5" font-weight="500" fill="{t['ink']}">Building product interfaces in React, Next.js &amp; TypeScript.</text>
+      <text x="28" y="196" class="sans" font-size="14" fill="{t['muted']}">Crafting tactile systems, honest motion &amp; thoughtful details.</text>
+
+      <!-- Bottom Sticker & Spec Row -->
+      <line x1="28" y1="220" x2="486" y2="220" stroke="{t['outline']}" stroke-width="1" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+      <g transform="translate(28, 234)">
+        <rect x="0" y="0" width="142" height="24" rx="12" fill="{t['mint']}" stroke="#191a2e" stroke-width="1.5"/>
+        <text x="71" y="15.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" letter-spacing="0.9" fill="#191a2e">FAST8 PEOPLE HUB</text>
+        <text x="156" y="15.5" class="mono" font-size="9.5" letter-spacing="1" fill="{t['muted']}">A SYSTEM WITH A FACE · 60FPS</text>
+      </g>
     </g>
 
-    <!-- Role Line -->
-    <g class="fade-in-2">
-      <rect x="48" y="214" width="298" height="24" rx="4" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-opacity="0.4" stroke-width="1"/>
-      <text x="60" y="230" class="mono" font-size="10.5" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">FRONTEND &amp; DESIGN ENGINEER</text>
+    <!-- RIGHT PINNED SPRING-STUDY PRINT CARD (deliberate -1.2deg editorial tilt) -->
+    <g transform="translate(568, 92) rotate(-1.2 140 136)">
+      <rect x="6" y="7" width="276" height="272" rx="14" fill="{t['shadow']}"/>
+      <rect x="0" y="0" width="276" height="272" rx="14" fill="{t['paper_hi']}" stroke="{t['outline']}" stroke-width="2"/>
+
+      <!-- Pink Masking Tape pinned at top-center -->
+      <g transform="translate(104, -10) rotate(2.5)">
+        <rect x="0" y="0" width="68" height="19" rx="2" fill="{t['pink']}" stroke="#191a2e" stroke-width="1.6"/>
+      </g>
+
+      <text x="18" y="28" class="mono" font-size="9.2" font-weight="700" letter-spacing="1.2" fill="{t['ink']}">SPRING STUDY · 01</text>
+      <text x="258" y="28" text-anchor="end" class="mono" font-size="9" font-weight="600" fill="{t['cobalt']}">k=260 · c=24</text>
+
+      <!-- Loud Cobalt Plotter Field -->
+      <rect x="16" y="40" width="244" height="162" rx="10" fill="{t['cobalt']}" stroke="#191a2e" stroke-width="1.8"/>
+      <rect x="16" y="40" width="244" height="162" rx="10" fill="url(#cobalt-dots-{mode})"/>
+
+      <!-- Subtle Guide Lines inside Cobalt Field -->
+      <line x1="28" y1="72" x2="248" y2="72" stroke="#fffaf1" stroke-opacity="0.22" stroke-width="1" stroke-dasharray="3 3"/>
+      <line x1="28" y1="186" x2="248" y2="186" stroke="#fffaf1" stroke-opacity="0.35" stroke-width="1"/>
+      <line x1="28" y1="54" x2="28" y2="186" stroke="#fffaf1" stroke-opacity="0.35" stroke-width="1"/>
+
+      <!-- Linear Ghost Reference -->
+      <line x1="28" y1="186" x2="248" y2="72" stroke="#fffaf1" stroke-opacity="0.18" stroke-width="1" stroke-dasharray="4 4"/>
+
+      <!-- Ease-out Ghost + Animated Spring Curve -->
+      <path d="M 28 186 C 72 72, 108 72, 248 72" fill="none" stroke="#fffaf1" stroke-opacity="0.28" stroke-width="1.5" stroke-dasharray="3 3"/>
+      <path d="M 28 186 C 62 60, 92 48, 128 84 C 156 110, 184 64, 214 74 L 248 72" fill="none" stroke="#fffaf1" stroke-opacity="0.25" stroke-width="2.2"/>
+      <path id="ss-spring-{mode}" d="M 28 186 C 62 60, 92 48, 128 84 C 156 110, 184 64, 214 74 L 248 72" fill="none" stroke="#fffaf1" stroke-width="2.8" stroke-linecap="round" class="spring-draw"/>
+
+      <!-- Tangerine Control Handle & Butter Traveling Puck -->
+      <line x1="28" y1="186" x2="62" y2="60" stroke="#ff6a2b" stroke-width="1.5"/>
+      <circle cx="62" cy="60" r="4" fill="#ff6a2b" stroke="#191a2e" stroke-width="1.5"/>
+
+      <circle r="5.5" fill="#ffd23f" stroke="#191a2e" stroke-width="1.8">
+        <animateMotion dur="4.6s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.58;0.78;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
+          <mpath href="#ss-spring-{mode}"/>
+        </animateMotion>
+      </circle>
+
+      <text x="28" y="196" class="mono" font-size="8" fill="#fffaf1" opacity="0.78">t=0.0</text>
+      <text x="248" y="196" text-anchor="end" class="mono" font-size="8" fill="#fffaf1" opacity="0.78">SETTLE · 320MS</text>
+
+      <!-- Synchronized Tactile Butter Motion Rail -->
+      <rect x="16" y="214" width="244" height="42" rx="8" fill="{t['paper_lo']}" stroke="{t['outline']}" stroke-width="1.5"/>
+      <text x="26" y="229" class="mono" font-size="8" font-weight="600" letter-spacing="0.8" fill="{t['muted']}">HONEST MOTION · TRANSFORM-ONLY</text>
+      <line x1="26" y1="244" x2="248" y2="244" stroke="{t['outline']}" stroke-opacity="0.3" stroke-width="2.5" stroke-linecap="round"/>
+      <g class="pill-glide">
+        <rect x="26" y="237" width="74" height="14" rx="7" fill="{t['butter']}" stroke="#191a2e" stroke-width="1.6"/>
+        <circle cx="91" cy="244" r="2.2" fill="#191a2e"/>
+      </g>
     </g>
 
-    <!-- Editorial Positioning Statement -->
-    <g class="fade-in-3">
-      <text x="48" y="266" class="sans" font-size="14" font-weight="400" fill="{t['ink_sec']}">Crafting tactile interfaces, motion systems, and</text>
-      <text x="48" y="286" class="sans" font-size="14" font-weight="400" fill="{t['ink_sec']}">developer tools where engineering meets precision.</text>
-    </g>
-
-    <!-- Bottom Left Micro-Spec Tags -->
-    <g>
-      <text x="48" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="{t['ink_muted']}">S1: DESIGN SYSTEMS</text>
-      <text x="192" y="320" class="mono" font-size="9.5" fill="{t['border']}">/</text>
-      <text x="208" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="{t['ink_muted']}">S2: MOTION</text>
-      <text x="294" y="320" class="mono" font-size="9.5" fill="{t['border']}">/</text>
-      <text x="310" y="320" class="mono" font-size="9.5" letter-spacing="1" fill="{t['ink_muted']}">S3: WEB &amp; NATIVE</text>
-    </g>
-
-    <!-- RIGHT COLUMN: Living Motion Curve & Spring Plotter -->
-    <text x="566" y="64" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">FIG 1.1 · MOTION CURVE</text>
-    <text x="850" y="64" text-anchor="end" class="mono" font-size="9.5" fill="{t['accent']}">0.22, 1, 0.36, 1</text>
-
-    <!-- Plotter Frame -->
-    <rect x="566" y="80" width="284" height="190" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-
-    <!-- Plotter Inner Coordinate Grid (x=578..818, y=102..254) -->
-    <g stroke="{t['grid_strong']}" stroke-width="0.75">
-      <line x1="578" y1="102" x2="818" y2="102"/>
-      <line x1="578" y1="140" x2="818" y2="140" stroke-dasharray="2 3"/>
-      <line x1="578" y1="178" x2="818" y2="178" stroke-dasharray="2 3"/>
-      <line x1="578" y1="216" x2="818" y2="216" stroke-dasharray="2 3"/>
-      <line x1="578" y1="254" x2="818" y2="254"/>
-
-      <line x1="578" y1="102" x2="578" y2="254"/>
-      <line x1="638" y1="102" x2="638" y2="254" stroke-dasharray="2 3"/>
-      <line x1="698" y1="102" x2="698" y2="254" stroke-dasharray="2 3"/>
-      <line x1="758" y1="102" x2="758" y2="254" stroke-dasharray="2 3"/>
-      <line x1="818" y1="102" x2="818" y2="254"/>
-    </g>
-
-    <!-- Linear Diagonal Reference -->
-    <line x1="578" y1="254" x2="818" y2="102" stroke="{t['border']}" stroke-width="1" stroke-dasharray="4 4"/>
-
-    <!-- Secondary Ghost Spring Curve -->
-    <path d="{spring_d}" fill="none" stroke="{t['ink_muted']}" stroke-width="1" stroke-opacity="0.32" stroke-dasharray="3 3"/>
-
-    <!-- Bezier Control Handles -->
-    <line x1="578" y1="254" x2="630.8" y2="102" stroke="{t['accent']}" stroke-width="1" stroke-opacity="0.5"/>
-    <line x1="818" y1="102" x2="664.4" y2="102" stroke="{t['accent']}" stroke-width="1" stroke-opacity="0.5"/>
-    <circle cx="630.8" cy="102" r="3" fill="{t['surface_alt']}" stroke="{t['accent']}" stroke-width="1.5"/>
-    <circle cx="664.4" cy="102" r="3" fill="{t['surface_alt']}" stroke="{t['accent']}" stroke-width="1.5"/>
-
-    <!-- Primary Cubic-Bezier Curve (Ghost + Animated Draw) -->
-    <path d="{curve_d}" fill="none" stroke="{t['accent']}" stroke-width="2" stroke-opacity="0.22"/>
-    <path id="bezier-path-{mode}" d="{curve_d}" fill="none" stroke="url(#curve-fade-{mode})" stroke-width="2.4" stroke-linecap="round" class="draw-curve"/>
-
-    <!-- Traveling Puck on Exact Bezier Curve (SMIL animateMotion) -->
-    <circle r="7" fill="{t['accent_glow']}">
-      <animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.74;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
-        <mpath href="#bezier-path-{mode}"/>
-      </animateMotion>
-    </circle>
-    <circle r="3.6" fill="{t['accent']}" stroke="{t['surface']}" stroke-width="1.5">
-      <animateMotion dur="4.4s" repeatCount="indefinite" keyPoints="0;1;1;0" keyTimes="0;0.55;0.74;1" calcMode="spline" keySplines="0.22 1 0.36 1; 0 0 1 1; 0.4 0 0.2 1">
-        <mpath href="#bezier-path-{mode}"/>
-      </animateMotion>
-    </circle>
-
-    <!-- Start / End Anchor Nodes -->
-    <circle cx="578" cy="254" r="3" fill="{t['ink']}"/>
-    <circle cx="818" cy="102" r="3" fill="{t['ink']}"/>
-    <circle cx="818" cy="102" r="6" fill="none" stroke="{t['accent']}" stroke-width="1" class="handle-ring"/>
-
-    <!-- Plotter Axis Micro-Labels -->
-    <text x="580" y="96" class="mono" font-size="8.5" fill="{t['ink_muted']}">y=1.0</text>
-    <text x="818" y="266" text-anchor="end" class="mono" font-size="8.5" fill="{t['ink_muted']}">t=1.0s</text>
-    <text x="580" y="266" class="mono" font-size="8.5" fill="{t['ink_muted']}">0.0</text>
-    <text x="826" y="105" class="mono" font-size="8.5" fill="{t['accent']}">P3</text>
-
-    <!-- Synchronized Live Motion Preview Rail -->
-    <rect x="566" y="282" width="284" height="40" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-    <text x="578" y="297" class="mono" font-size="8.5" letter-spacing="0.9" fill="{t['ink_muted']}">LIVE PREVIEW · EASE-OUT-EXPO · 320MS</text>
-    <line x1="578" y1="311" x2="838" y2="311" stroke="{t['border']}" stroke-width="2" stroke-linecap="round"/>
-    <g class="pill-glide">
-      <rect x="578" y="305" width="84" height="12" rx="6" fill="{t['accent']}"/>
-      <circle cx="654" cy="311" r="2" fill="{t['surface']}"/>
-    </g>
-
-    <!-- Bottom Telemetry Strip -->
-    <rect x="0" y="340" width="{w}" height="40" fill="{t['surface_alt']}"/>
-    <line x1="0" y1="340" x2="{w}" y2="340" stroke="{t['border']}" stroke-width="1"/>
-    <line x1="36" y1="340" x2="36" y2="346" stroke="{t['accent']}" stroke-width="2" class="scan-tick"/>
-
-    <text x="24" y="364" class="mono" font-size="10" letter-spacing="1" fill="{t['ink_sec']}">FAST8 PEOPLE HUB</text>
-    <text x="172" y="364" class="mono" font-size="10" fill="{t['border']}">·</text>
-    <text x="188" y="364" class="mono" font-size="10" letter-spacing="1" fill="{t['ink_muted']}">ADITYAHIMAONE.SPACE</text>
-    <text x="856" y="364" text-anchor="end" class="mono" font-size="10" letter-spacing="1" fill="{t['ink_muted']}">TRANSFORM-ONLY · WCAG AA · OKLCH</text>
-
-    <!-- Outer Hairline Border & Corner Registration Marks -->
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
-    {registration_marks(w, h, t['ink_muted'], inset=12, size=4)}
+    <!-- Outer Ink Frame -->
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" rx="16" fill="none" stroke="{t['outline']}" stroke-width="2"/>
   </g>
 </svg>
 '''
 
 
-def build_craft(t: dict, mode: str) -> str:
-    w, h = 880, 224
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Design Engineering Principles — Motion Physics, Optical Precision, System Tokens">
+def build_stickers(t: dict, mode: str) -> str:
+    """Plate 02: Sunnyside 'Peel Here' Craft & Stack Sticker Sheet."""
+    w, h = 880, 240
+    stickers = [
+        # (x, y, rot, bg, fg, badge, title, sub, delay)
+        (26, 58, -1.8, t["cobalt"], "#fffaf1", "01", "Motion Physics", "GSAP · Springs · 60fps", "0s"),
+        (306, 56, 1.4, t["butter"], "#191a2e", "02", "Optical Craft", "Concentric radii · 8px grid", "0.5s"),
+        (586, 58, -1.2, t["mint"], "#191a2e", "03", "Design Systems", "Tokens · Figma · WCAG AA", "1.0s"),
+        (26, 144, 1.3, t["pink"], "#191a2e", "04", "Interface", "React · Next.js · TypeScript", "1.5s"),
+        (306, 146, -1.5, t["sky"], "#191a2e", "05", "Systems", "Rust · Go · Vite · SQLite", "2.0s"),
+        (586, 144, 1.1, t["paper_hi"], t["ink"], "06", "Printed Edges", "Tactile UI · Zero AI slop", "2.5s"),
+    ]
+    cards_svg = []
+    for x, y, rot, bg, fg, num, title, sub, delay in stickers:
+        is_dark_paper_card = (num == "06" and mode == "dark")
+        stroke_c = t["outline"] if is_dark_paper_card else "#191a2e"
+        shadow_c = t["shadow"] if is_dark_paper_card else "#191a2e"
+        sub_opacity = "0.86" if bg == t["cobalt"] else "0.78"
+        cards_svg.append(f'''
+    <g transform="translate({x}, {y}) rotate({rot} 128 32)">
+      <g class="sticker-bob" style="animation-delay: {delay};">
+        <rect x="4" y="5" width="256" height="64" rx="12" fill="{shadow_c}"/>
+        <rect x="0" y="0" width="256" height="64" rx="12" fill="{bg}" stroke="{stroke_c}" stroke-width="2"/>
+        <!-- Corner Die-Cut Peel Mark -->
+        <circle cx="24" cy="24" r="10" fill="none" stroke="{fg}" stroke-opacity="0.35" stroke-width="1.4"/>
+        <text x="24" y="27.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" fill="{fg}">{num}</text>
+        <text x="44" y="28" class="disp" font-size="16" font-weight="800" letter-spacing="-0.4" fill="{fg}">{title}</text>
+        <text x="44" y="48" class="mono" font-size="9.5" font-weight="500" fill="{fg}" opacity="{sub_opacity}">{sub}</text>
+      </g>
+    </g>''')
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Peel Here — Craft Principles &amp; Toolchain Sticker Sheet">
   <defs>
-    <clipPath id="craft-clip-{mode}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+    <pattern id="sticker-dots-{mode}" width="22" height="22" patternUnits="userSpaceOnUse">
+      <circle cx="11" cy="11" r="1.2" fill="{t['dot_color']}" fill-opacity="{t['dot_opacity']}"/>
+    </pattern>
+    <clipPath id="sticker-frame-{mode}">
+      <rect x="1" y="1" width="{w - 8}" height="{h - 8}" rx="16"/>
     </clipPath>
   </defs>
   <style>
-    .sans {{ font-family: {FONT_SANS}; }}
+    .disp {{ font-family: {FONT_DISPLAY}; }}
     .mono {{ font-family: {FONT_MONO}; }}
-    .wave-draw {{
-      stroke-dasharray: 240;
-      stroke-dashoffset: 240;
-      animation: waveSweep 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+    .sticker-bob {{
+      animation: bobGentle 5s ease-in-out infinite;
     }}
-    .radius-pulse {{
-      animation: radiusGlow 3.2s ease-in-out infinite;
-    }}
-    .packet-1 {{
-      animation: tokenFlow 2.8s cubic-bezier(0.22, 1, 0.36, 1) infinite;
-    }}
-    .packet-2 {{
-      animation: tokenFlow 2.8s cubic-bezier(0.22, 1, 0.36, 1) 1.4s infinite;
-    }}
-    @keyframes waveSweep {{
-      0% {{ stroke-dashoffset: 240; }}
-      45%, 80% {{ stroke-dashoffset: 0; }}
-      100% {{ stroke-dashoffset: -240; }}
-    }}
-    @keyframes radiusGlow {{
-      0%, 100% {{ stroke-opacity: 0.3; }}
-      50% {{ stroke-opacity: 1; }}
-    }}
-    @keyframes tokenFlow {{
-      0% {{ transform: translateX(0px); opacity: 0; }}
-      15% {{ opacity: 1; }}
-      85% {{ opacity: 1; }}
-      100% {{ transform: translateX(158px); opacity: 0; }}
+    @keyframes bobGentle {{
+      0%, 100% {{ transform: translateY(0px); }}
+      50% {{ transform: translateY(-2.2px); }}
     }}
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; }}
-      .wave-draw {{ stroke-dashoffset: 0; }}
     }}
   </style>
 
-  <g clip-path="url(#craft-clip-{mode})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['surface']}"/>
+  <rect x="7" y="7" width="{w - 8}" height="{h - 8}" rx="16" fill="{t['shadow']}"/>
+  <g clip-path="url(#sticker-frame-{mode})">
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" fill="{t['paper_lo']}"/>
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" fill="url(#sticker-dots-{mode})"/>
 
     <!-- Top Strip -->
-    <rect x="0" y="0" width="{w}" height="34" fill="{t['surface_alt']}"/>
-    <line x1="0" y1="34" x2="{w}" y2="34" stroke="{t['border']}" stroke-width="1"/>
-    <text x="24" y="21" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">DWG-02 // CRAFT PRINCIPLES</text>
-    <text x="856" y="21" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.1" fill="{t['ink_muted']}">THREE PILLARS OF INTERFACE ENGINEERING</text>
+    <text x="26" y="30" class="mono" font-size="10" font-weight="700" letter-spacing="1.4" fill="{t['ink']}">02 // PEEL HERE — CRAFT &amp; TOOLCHAIN</text>
+    <text x="{w - 30}" y="30" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.2" fill="{t['muted']}">DIE-CUT SPECIMEN SHEET</text>
+    <line x1="26" y1="40" x2="{w - 30}" y2="40" stroke="{t['outline']}" stroke-opacity="0.25" stroke-width="1.2"/>
 
-    <!-- 3 Column Dividers -->
-    <line x1="293.3" y1="34" x2="293.3" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
-    <line x1="586.6" y1="34" x2="586.6" y2="{h}" stroke="{t['border']}" stroke-width="1"/>
+    {"".join(cards_svg)}
 
-    <!-- COL 1: MOTION PHYSICS -->
-    <g transform="translate(24, 52)">
-      <text x="0" y="10" class="mono" font-size="10" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">01 / MOTION PHYSICS</text>
-      <!-- Micro-Instrument Box -->
-      <rect x="0" y="22" width="245" height="74" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-      <line x1="12" y1="59" x2="233" y2="59" stroke="{t['grid_strong']}" stroke-width="1" stroke-dasharray="2 3"/>
-      <!-- Damped Spring Waveform -->
-      <path d="M 14 78 C 34 28, 52 28, 70 64 C 84 86, 98 44, 118 54 C 136 63, 154 57, 178 59 L 230 59" fill="none" stroke="{t['accent']}" stroke-width="1" stroke-opacity="0.22"/>
-      <path d="M 14 78 C 34 28, 52 28, 70 64 C 84 86, 98 44, 118 54 C 136 63, 154 57, 178 59 L 230 59" fill="none" stroke="{t['accent']}" stroke-width="2" stroke-linecap="round" class="wave-draw"/>
-      <circle cx="230" cy="59" r="3" fill="{t['accent']}"/>
-      <text x="12" y="36" class="mono" font-size="8" fill="{t['ink_muted']}">k=260 · c=24 · m=1</text>
-
-      <text x="0" y="120" class="sans" font-size="12.5" font-weight="600" fill="{t['ink']}">Interruptible spring feel</text>
-      <text x="0" y="138" class="sans" font-size="11.5" fill="{t['ink_sec']}">Transform-only 60fps transitions</text>
-      <text x="0" y="153" class="sans" font-size="11.5" fill="{t['ink_sec']}">that respect reduced motion.</text>
-    </g>
-
-    <!-- COL 2: OPTICAL PRECISION -->
-    <g transform="translate(317, 52)">
-      <text x="0" y="10" class="mono" font-size="10" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">02 / OPTICAL PRECISION</text>
-      <!-- Concentric Radius Caliper Instrument -->
-      <rect x="0" y="22" width="245" height="74" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-      <!-- Outer & Inner Concentric Frames -->
-      <rect x="18" y="34" width="96" height="50" rx="14" fill="none" stroke="{t['ink_muted']}" stroke-width="1.2"/>
-      <rect x="26" y="42" width="80" height="34" rx="6" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.4" class="radius-pulse"/>
-      <!-- Radius Callout Lines -->
-      <line x1="114" y1="42" x2="132" y2="42" stroke="{t['accent']}" stroke-width="1"/>
-      <line x1="114" y1="34" x2="132" y2="34" stroke="{t['accent']}" stroke-width="1"/>
-      <line x1="126" y1="34" x2="126" y2="42" stroke="{t['accent']}" stroke-width="1"/>
-      <text x="138" y="44" class="mono" font-size="8.5" fill="{t['ink']}">PAD: 8PX</text>
-      <text x="138" y="60" class="mono" font-size="8.5" fill="{t['accent']}">R_out = R_in + 8</text>
-      <text x="138" y="76" class="mono" font-size="8" fill="{t['ink_muted']}">TABULAR-NUMS</text>
-
-      <text x="0" y="120" class="sans" font-size="12.5" font-weight="600" fill="{t['ink']}">Concentric geometry</text>
-      <text x="0" y="138" class="sans" font-size="11.5" fill="{t['ink_sec']}">Optical alignment, 8px baseline</text>
-      <text x="0" y="153" class="sans" font-size="11.5" fill="{t['ink_sec']}">rhythm, crisp hairlines &amp; radii.</text>
-    </g>
-
-    <!-- COL 3: SYSTEM TOKENS -->
-    <g transform="translate(610, 52)">
-      <text x="0" y="10" class="mono" font-size="10" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">03 / SYSTEM TOKENS</text>
-      <!-- 3-Tier Token Flow Instrument -->
-      <rect x="0" y="22" width="245" height="74" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-      <line x1="42" y1="59" x2="203" y2="59" stroke="{t['border']}" stroke-width="1.5"/>
-      <!-- Animated Signal Packets -->
-      <circle cx="42" cy="59" r="3" fill="{t['accent']}" class="packet-1"/>
-      <circle cx="42" cy="59" r="3" fill="{t['accent']}" class="packet-2"/>
-      <!-- 3 Nodes -->
-      <rect x="14" y="45" width="56" height="28" rx="4" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <text x="42" y="62.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="{t['ink_sec']}">RAW</text>
-
-      <rect x="94" y="45" width="56" height="28" rx="4" fill="{t['surface']}" stroke="{t['accent']}" stroke-width="1.2"/>
-      <text x="122" y="62.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="{t['accent']}">TOKEN</text>
-
-      <rect x="174" y="45" width="56" height="28" rx="4" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <text x="202" y="62.5" text-anchor="middle" class="mono" font-size="8.5" font-weight="600" fill="{t['ink']}">UI</text>
-
-      <text x="0" y="120" class="sans" font-size="12.5" font-weight="600" fill="{t['ink']}">Zero-drift architecture</text>
-      <text x="0" y="138" class="sans" font-size="11.5" fill="{t['ink_sec']}">Primitive-to-semantic tokens with</text>
-      <text x="0" y="153" class="sans" font-size="11.5" fill="{t['ink_sec']}">native dark &amp; light mode parity.</text>
-    </g>
-
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
+    <rect x="1" y="1" width="{w - 8}" height="{h - 8}" rx="16" fill="none" stroke="{t['outline']}" stroke-width="2"/>
   </g>
 </svg>
 '''
 
 
-def build_project_card(
+def build_sleeve_card(
     t: dict,
     mode: str,
     idx: str,
+    code: str,
+    word: str,
+    note: str,
     title: str,
-    tag: str,
-    desc1: str,
-    desc2: str,
-    meta: str,
-    icon_svg: str,
-    extra_css: str,
+    desc: str,
+    lang: str,
+    ground: str,
+    sleeve_ink: str,
+    accent: str,
+    ornament: str,
 ) -> str:
-    w, h = 432, 174
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title} — {desc1} {desc2}">
+    """
+    Sunnyside Generated Sleeve mounted inside a printed Paper Hi card.
+    Follows sunnyside-thumbnail anatomy:
+    1. Flat ground (no gradient)
+    2. Dot screen in sleeve_ink at 13%
+    3. Background thin arc ring
+    4. One single animated geometric ornament
+    5. Giant 3-char shout + two mono catalog rails
+    """
+    w, h = 432, 240
+    sx, sy, sw, sh = 12, 12, 400, 152
+
+    if ornament == "orbit":
+        orn_svg = f'''
+      <g transform="translate({sx + sw * 0.73:.1f}, {sy + sh * 0.44:.1f}) rotate(-18)">
+        <line x1="-96" y1="0" x2="96" y2="0" stroke="{accent}" stroke-width="2.6" stroke-linecap="round"/>
+        <circle cx="-96" cy="0" r="6.5" fill="{ground}" stroke="{accent}" stroke-width="2.6"/>
+        <circle cx="96" cy="0" r="6.5" fill="{ground}" stroke="{accent}" stroke-width="2.6"/>
+        <circle cx="-68" cy="0" r="4.8" fill="{accent}" class="orbit-travel"/>
+      </g>'''
+        orn_css = '''
+      .orbit-travel { animation: travelOrbit 3.8s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
+      @keyframes travelOrbit {
+        0%, 100% { transform: translateX(0px); }
+        50% { transform: translateX(136px); }
+      }'''
+    elif ornament == "petri":
+        orn_svg = f'''
+      <g>
+        <circle cx="{sx + sw * 0.72:.1f}" cy="{sy + sh * 0.52:.1f}" r="42" fill="{accent}" fill-opacity="0.22" stroke="{accent}" stroke-width="2.4" class="cell-breathe"/>
+        <circle cx="{sx + sw * 0.72:.1f}" cy="{sy + sh * 0.52:.1f}" r="14" fill="{accent}" fill-opacity="0.45"/>
+        <circle cx="{sx + sw * 0.56:.1f}" cy="{sy + sh * 0.34:.1f}" r="20" fill="{accent}" fill-opacity="0.18" stroke="{accent}" stroke-width="2.2" class="cell-breathe-2"/>
+      </g>'''
+        orn_css = '''
+      .cell-breathe { transform-origin: 300px 91px; animation: breatheA 4.2s ease-in-out infinite; }
+      .cell-breathe-2 { transform-origin: 236px 64px; animation: breatheB 4.2s ease-in-out 0.6s infinite; }
+      @keyframes breatheA { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.06); } }
+      @keyframes breatheB { 0%, 100% { transform: scale(1); } 50% { transform: scale(0.92); } }'''
+    else:  # bars (IDX orderbook wall pulse)
+        orn_svg = f'''
+      <g transform="translate({sx + 258}, {sy + 40})">
+        <line x1="0" y1="84" x2="112" y2="84" stroke="{sleeve_ink}" stroke-opacity="0.4" stroke-width="1.6"/>
+        <rect x="8" y="48" width="14" height="36" rx="2" fill="{sleeve_ink}" fill-opacity="0.32"/>
+        <rect x="28" y="34" width="14" height="50" rx="2" fill="{sleeve_ink}" fill-opacity="0.48"/>
+        <rect x="48" y="14" width="16" height="70" rx="2" fill="{accent}" stroke="#191a2e" stroke-width="1.6" class="wall-pulse"/>
+        <rect x="70" y="40" width="14" height="44" rx="2" fill="{sleeve_ink}" fill-opacity="0.45"/>
+        <rect x="90" y="56" width="14" height="28" rx="2" fill="{sleeve_ink}" fill-opacity="0.3"/>
+        <line x1="0" y1="24" x2="112" y2="24" stroke="{accent}" stroke-width="1.8" stroke-dasharray="3 3"/>
+      </g>'''
+        orn_css = '''
+      .wall-pulse { transform-origin: 56px 84px; animation: wallBeat 2.8s ease-in-out infinite; }
+      @keyframes wallBeat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.78); } }'''
+
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="{title} — {desc}">
   <defs>
-    <clipPath id="card-{idx}-{mode}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
+    <pattern id="slv-dots-{idx}-{mode}" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.4" fill="{sleeve_ink}" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="slv-clip-{idx}-{mode}">
+      <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10"/>
     </clipPath>
   </defs>
   <style>
+    .disp {{ font-family: {FONT_DISPLAY}; }}
     .sans {{ font-family: {FONT_SANS}; }}
     .mono {{ font-family: {FONT_MONO}; }}
-    {extra_css}
+    {orn_css}
     @media (prefers-reduced-motion: reduce) {{
       * {{ animation: none !important; }}
     }}
   </style>
-  <g clip-path="url(#card-{idx}-{mode})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['surface']}"/>
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="{w}" height="32" fill="{t['surface_alt']}"/>
-    <line x1="0" y1="32" x2="{w}" y2="32" stroke="{t['border']}" stroke-width="1"/>
-    <text x="18" y="20" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">PRJ-{idx}</text>
-    <text x="68" y="20" class="mono" font-size="9.5" fill="{t['border']}">//</text>
-    <text x="84" y="20" class="mono" font-size="9.5" letter-spacing="1" fill="{t['ink_muted']}">{tag}</text>
-    <text x="{w - 18}" y="20" text-anchor="end" class="mono" font-size="10" fill="{t['ink_muted']}">↗</text>
 
-    <!-- Title & Copy -->
-    <text x="20" y="64" class="sans" font-size="18" font-weight="700" letter-spacing="-0.4" fill="{t['ink']}">{title}</text>
-    <text x="20" y="90" class="sans" font-size="12.5" fill="{t['ink_sec']}">{desc1}</text>
-    <text x="20" y="108" class="sans" font-size="12.5" fill="{t['ink_sec']}">{desc2}</text>
+  <!-- Hard Directional Offset Shadow -->
+  <rect x="6" y="7" width="{w - 8}" height="{h - 9}" rx="14" fill="{t['shadow']}"/>
+  <!-- Printed Paper Hi Card Frame -->
+  <rect x="1" y="1" width="{w - 8}" height="{h - 9}" rx="14" fill="{t['paper_hi']}" stroke="{t['outline']}" stroke-width="2"/>
 
-    <!-- Animated Micro-Illustration Box (Right) -->
-    <g transform="translate(316, 48)">
-      <rect x="0" y="0" width="96" height="76" rx="6" fill="{t['surface_alt']}" stroke="{t['border']}" stroke-width="1"/>
-      {icon_svg}
-    </g>
-
-    <!-- Footer Meta Strip -->
-    <line x1="20" y1="138" x2="{w - 20}" y2="138" stroke="{t['grid_strong']}" stroke-width="1"/>
-    <text x="20" y="158" class="mono" font-size="9.5" letter-spacing="0.8" fill="{t['ink_muted']}">{meta}</text>
-    <text x="{w - 20}" y="158" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="{t['accent']}">VIEW REPO →</text>
-
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <!-- Sunnyside Generated Sleeve (16:10 art panel) -->
+  <g clip-path="url(#slv-clip-{idx}-{mode})">
+    <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="{ground}"/>
+    <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" fill="url(#slv-dots-{idx}-{mode})"/>
+    <!-- Thin Architectural Arc Ring behind the shout -->
+    <circle cx="{sx + sw * 0.78:.1f}" cy="{sy + sh * 0.62:.1f}" r="94" fill="none" stroke="{sleeve_ink}" stroke-opacity="0.32" stroke-width="2.2"/>
+    <!-- Giant 3-Char Shout (Syne 800, tight tracking, baseline ~66%) -->
+    <text x="{sx + 20}" y="{sy + 110}" class="disp" font-size="80" font-weight="800" letter-spacing="-6" fill="{sleeve_ink}">{word}</text>
+    <!-- Single Animated Geometric Ornament -->
+    {orn_svg}
+    <!-- Two Mono Catalog Rails (never overlapped) -->
+    <text x="{sx + 20}" y="{sy + 24}" class="mono" font-size="9" font-weight="700" letter-spacing="1.5" fill="{sleeve_ink}" opacity="0.84">{code} / GENERATED SLEEVE</text>
+    <text x="{sx + 20}" y="{sy + sh - 14}" class="mono" font-size="8.8" font-weight="600" letter-spacing="1.4" fill="{sleeve_ink}" opacity="0.82">{note}</text>
   </g>
+  <rect x="{sx}" y="{sy}" width="{sw}" height="{sh}" rx="10" fill="none" stroke="#191a2e" stroke-width="1.8"/>
+
+  <!-- Bottom Printed Caption Bar -->
+  <text x="16" y="191" class="disp" font-size="16.5" font-weight="800" letter-spacing="-0.4" fill="{t['ink']}">{title}</text>
+  <text x="{w - 22}" y="190" text-anchor="end" class="mono" font-size="9" font-weight="700" letter-spacing="1" fill="{t['cobalt']}">{lang} ↗</text>
+  <text x="16" y="213" class="sans" font-size="12" fill="{t['muted']}">{desc}</text>
 </svg>
 '''
 
 
 def build_cards(t: dict, mode: str) -> dict[str, str]:
-    cards = {}
-
-    # Card 1: GlazeClip (Liquid Glass Clipboard)
-    icon1 = f'''
-      <rect x="16" y="24" width="44" height="34" rx="6" fill="{t['glass_fill']}" stroke="{t['ink_muted']}" stroke-width="1"/>
-      <rect x="26" y="16" width="44" height="34" rx="6" fill="{t['glass_fill']}" stroke="{t['glass_stroke']}" stroke-width="1.2"/>
-      <rect x="36" y="10" width="44" height="34" rx="6" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.4" class="glass-float"/>
-      <line x1="44" y1="22" x2="70" y2="22" stroke="{t['accent']}" stroke-width="1.5" stroke-linecap="round" class="glass-float"/>
-      <line x1="44" y1="30" x2="62" y2="30" stroke="{t['ink_muted']}" stroke-width="1.5" stroke-linecap="round" class="glass-float"/>
-    '''
-    css1 = '''
-      .glass-float { animation: floatGlass 3.6s ease-in-out infinite; }
-      @keyframes floatGlass {
-        0%, 100% { transform: translateY(0px); }
-        50% { transform: translateY(-3px); }
-      }
-    '''
-    cards["card-1"] = build_project_card(
-        t, mode, "01", "GlazeClip", "RUST · NATIVE",
-        "Native Liquid Glass clipboard manager",
-        "built for macOS &amp; Windows speed.",
-        "DESKTOP · LIQUID GLASS · NATIVE UI",
-        icon1, css1,
-    )
-
-    # Card 2: Switchyard Studio (Agent Control Plane)
-    icon2 = f'''
-      <line x1="24" y1="38" x2="72" y2="20" stroke="{t['border']}" stroke-width="1.2"/>
-      <line x1="24" y1="38" x2="72" y2="38" stroke="{t['accent']}" stroke-width="1.2" stroke-opacity="0.7"/>
-      <line x1="24" y1="38" x2="72" y2="56" stroke="{t['border']}" stroke-width="1.2"/>
-      <circle cx="24" cy="38" r="6" fill="{t['surface']}" stroke="{t['accent']}" stroke-width="1.6"/>
-      <circle cx="72" cy="20" r="4.5" fill="{t['surface']}" stroke="{t['ink_muted']}" stroke-width="1.4"/>
-      <circle cx="72" cy="38" r="4.5" fill="{t['accent_soft']}" stroke="{t['accent']}" stroke-width="1.4"/>
-      <circle cx="72" cy="56" r="4.5" fill="{t['surface']}" stroke="{t['ink_muted']}" stroke-width="1.4"/>
-      <circle cx="24" cy="38" r="2.5" fill="{t['accent']}" class="dispatch-dot"/>
-    '''
-    css2 = '''
-      .dispatch-dot { animation: dispatchPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite; }
-      @keyframes dispatchPulse {
-        0% { transform: translateX(0px); opacity: 0; }
-        15% { opacity: 1; }
-        80% { transform: translateX(48px); opacity: 1; }
-        100% { transform: translateX(48px); opacity: 0; }
-      }
-    '''
-    cards["card-2"] = build_project_card(
-        t, mode, "02", "Switchyard Studio", "TYPESCRIPT · AGENTS",
-        "Control plane &amp; studio UI for managing",
-        "coding agents, tasks &amp; workspace runs.",
-        "ORCHESTRATION · STUDIO UI · WORKTREES",
-        icon2, css2,
-    )
-
-    # Card 3: Social Vault (Go + Vite + FTS5 + MCP)
-    icon3 = f'''
-      <rect x="16" y="14" width="64" height="12" rx="3" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="16" y="32" width="64" height="12" rx="3" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="16" y="50" width="64" height="12" rx="3" fill="{t['surface']}" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="22" y="18" width="28" height="4" rx="2" fill="{t['ink_muted']}" opacity="0.5"/>
-      <rect x="22" y="36" width="42" height="4" rx="2" fill="{t['accent']}" opacity="0.8"/>
-      <rect x="22" y="54" width="34" height="4" rx="2" fill="{t['ink_muted']}" opacity="0.5"/>
-      <line x1="12" y1="12" x2="84" y2="12" stroke="{t['accent']}" stroke-width="1.5" class="vault-scan"/>
-    '''
-    css3 = '''
-      .vault-scan { animation: scanVault 3.4s ease-in-out infinite; }
-      @keyframes scanVault {
-        0%, 100% { transform: translateY(0px); opacity: 0.9; }
-        50% { transform: translateY(52px); opacity: 0.9; }
-      }
-    '''
-    cards["card-3"] = build_project_card(
-        t, mode, "03", "Social Vault", "GO · VITE · MCP",
-        "Single-binary bookmark vault with FTS5",
-        "search, MCP server &amp; browser extension.",
-        "GO BINARY · FTS5 · BROWSER EXTENSION",
-        icon3, css3,
-    )
-
-    # Card 4: IDX Orderbook Analysis (Quant / Depth Bars)
-    icon4 = f'''
-      <line x1="14" y1="62" x2="82" y2="62" stroke="{t['border']}" stroke-width="1"/>
-      <rect x="18" y="38" width="10" height="24" rx="1.5" fill="{t['ink_muted']}" opacity="0.45"/>
-      <rect x="32" y="28" width="10" height="34" rx="1.5" fill="{t['ink_muted']}" opacity="0.65"/>
-      <rect x="46" y="16" width="10" height="46" rx="1.5" fill="{t['accent']}" class="bar-wall"/>
-      <rect x="60" y="34" width="10" height="28" rx="1.5" fill="{t['ink_muted']}" opacity="0.55"/>
-      <rect x="74" y="44" width="10" height="18" rx="1.5" fill="{t['ink_muted']}" opacity="0.4"/>
-      <line x1="14" y1="22" x2="82" y2="22" stroke="{t['accent']}" stroke-width="1" stroke-dasharray="2 2"/>
-    '''
-    css4 = '''
-      .bar-wall { animation: wallPulse 2.6s ease-in-out infinite; transform-origin: 51px 62px; }
-      @keyframes wallPulse {
-        0%, 100% { transform: scaleY(1); opacity: 1; }
-        50% { transform: scaleY(0.76); opacity: 0.72; }
-      }
-    '''
-    cards["card-4"] = build_project_card(
-        t, mode, "04", "IDX Orderbook Analyzer", "PYTHON · QUANT",
-        "Multi-snapshot orderbook delta, wall",
-        "detection &amp; screening for IHSG trading.",
-        "ORDERBOOK DELTA · WALL DETECTION · IHSG",
-        icon4, css4,
-    )
-
-    return cards
-
-
-def build_stack(t: dict, mode: str) -> str:
-    w, h = 880, 178
-    cols = [
-        ("01 · INTERFACE", ["React / Next.js", "TypeScript", "Tailwind CSS", "Semantic HTML &amp; CSS"]),
-        ("02 · MOTION &amp; UI", ["GSAP / ScrollTrigger", "Motion &amp; Springs", "SVG &amp; Micro-Interactions", "Radix / shadcn"]),
-        ("03 · SYSTEMS", ["Rust", "Go", "Vite / Node.js", "GraphQL / SQLite"]),
-        ("04 · DESIGN CRAFT", ["Figma", "Design Systems", "Design Tokens", "WCAG 2.2 AA"]),
-    ]
-    col_w = w / 4
-    col_blocks = []
-    for i, (heading, items) in enumerate(cols):
-        x0 = i * col_w
-        divider = (
-            f'<line x1="{x0:.1f}" y1="34" x2="{x0:.1f}" y2="{h}" stroke="{t["border"]}" stroke-width="1"/>'
-            if i > 0
-            else ""
-        )
-        rows = []
-        for j, item in enumerate(items):
-            y = 84 + j * 22
-            dot_color = t["accent"] if j == 0 else t["ink_muted"]
-            dot_cls = ' class="tick-pulse"' if j == 0 else ""
-            rows.append(
-                f'<circle cx="{x0 + 24:.1f}" cy="{y - 3.5}" r="2.2" fill="{dot_color}"{dot_cls}/>'
-                f'<text x="{x0 + 36:.1f}" y="{y}" class="sans" font-size="12.5" font-weight="{600 if j == 0 else 400}" fill="{t["ink"] if j == 0 else t["ink_sec"]}">{item}</text>'
-            )
-        col_blocks.append(
-            f"""{divider}
-    <text x="{x0 + 22:.1f}" y="60" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="{t['accent']}">{heading}</text>
-    {"".join(rows)}"""
-        )
-
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Toolchain &amp; Stack Matrix">
-  <defs>
-    <clipPath id="stack-clip-{mode}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-    </clipPath>
-  </defs>
-  <style>
-    .sans {{ font-family: {FONT_SANS}; }}
-    .mono {{ font-family: {FONT_MONO}; }}
-    .tick-pulse {{ animation: pulseTick 2.8s ease-in-out infinite; }}
-    @keyframes pulseTick {{
-      0%, 100% {{ opacity: 1; }}
-      50% {{ opacity: 0.35; }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      * {{ animation: none !important; }}
-    }}
-  </style>
-  <g clip-path="url(#stack-clip-{mode})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['surface']}"/>
-    <rect x="0" y="0" width="{w}" height="34" fill="{t['surface_alt']}"/>
-    <line x1="0" y1="34" x2="{w}" y2="34" stroke="{t['border']}" stroke-width="1"/>
-    <text x="24" y="21" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">DWG-05 // TOOLCHAIN MATRIX</text>
-    <text x="856" y="21" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.1" fill="{t['ink_muted']}">DAILY INSTRUMENTS &amp; STACK</text>
-    {"".join(col_blocks)}
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
-  </g>
-</svg>
-'''
+    return {
+        "card-1": build_sleeve_card(
+            t, mode, "01", "AH—001", "GLZ", "LIQUID GLASS / NATIVE",
+            "GlazeClip", "Native Liquid Glass clipboard manager for Mac &amp; Windows.", "RUST",
+            ground=t["cobalt"], sleeve_ink="#fffaf1", accent=t["butter"], ornament="orbit",
+        ),
+        "card-2": build_sleeve_card(
+            t, mode, "02", "AH—002", "SWY", "AGENT CONTROL PLANE",
+            "Switchyard Studio", "Control plane &amp; studio UI for orchestrating coding agents.", "TYPESCRIPT",
+            ground=t["mint"], sleeve_ink="#191a2e", accent=t["cobalt"], ornament="petri",
+        ),
+        "card-3": build_sleeve_card(
+            t, mode, "03", "AH—003", "VLT", "GO BINARY / FTS5 / MCP",
+            "Social Vault", "Single-binary bookmark vault, FTS5 search &amp; MCP server.", "GO · VITE",
+            ground="#191a2e", sleeve_ink="#fffaf1", accent=t["tangerine"], ornament="orbit",
+        ),
+        "card-4": build_sleeve_card(
+            t, mode, "04", "AH—004", "IDX", "ORDERBOOK / WALL SCAN",
+            "IDX Orderbook Analyzer", "Multi-snapshot orderbook delta &amp; wall detection for IHSG.", "PYTHON",
+            ground=t["butter"], sleeve_ink="#191a2e", accent=t["tangerine"], ornament="bars",
+        ),
+    }
 
 
 def build_footer(t: dict, mode: str) -> str:
-    w, h = 880, 64
-    ticks = []
-    for x in range(16, w - 12, 8):
-        major = (x - 16) % 40 == 0
-        th = 10 if major else 5
-        color = t["border"] if major else t["grid_strong"]
-        ticks.append(f'<line x1="{x}" y1="0" x2="{x}" y2="{th}" stroke="{color}" stroke-width="1"/>')
-    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Colophon — Designed and engineered by Aditya Himawan">
-  <defs>
-    <clipPath id="footer-clip-{mode}">
-      <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10"/>
-    </clipPath>
-  </defs>
+    w, h = 880, 80
+    return f'''<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-label="Sunnyside Colophon — Aditya Himawan">
   <style>
     .mono {{ font-family: {FONT_MONO}; }}
-    .ruler-cursor {{ animation: slideCursor 11s ease-in-out infinite; }}
-    @keyframes slideCursor {{
-      0%, 100% {{ transform: translateX(0px); }}
-      50% {{ transform: translateX(820px); }}
-    }}
-    @media (prefers-reduced-motion: reduce) {{
-      * {{ animation: none !important; }}
-    }}
+    .sun-rays {{ transform-origin: 31px 29.5px; animation: spinFooter 30s linear infinite; }}
+    .sun-eyes {{ transform-origin: 31px 27.7px; animation: blinkFooter 5.8s ease-in-out infinite; }}
+    @keyframes spinFooter {{ from {{ transform: rotate(0deg); }} to {{ transform: rotate(360deg); }} }}
+    @keyframes blinkFooter {{ 0%, 44%, 50%, 100% {{ transform: scaleY(1); }} 47% {{ transform: scaleY(0.12); }} }}
+    @media (prefers-reduced-motion: reduce) {{ * {{ animation: none !important; }} }}
   </style>
-  <g clip-path="url(#footer-clip-{mode})">
-    <rect x="0" y="0" width="{w}" height="{h}" fill="{t['surface_alt']}"/>
-    {"".join(ticks)}
-    <rect x="24" y="0" width="12" height="10" fill="{t['accent']}" class="ruler-cursor"/>
-    <text x="24" y="42" class="mono" font-size="10" font-weight="600" letter-spacing="1.2" fill="{t['ink']}">ADITYA HIMAWAN // FRONTEND &amp; DESIGN ENGINEER</text>
-    <text x="856" y="42" text-anchor="end" class="mono" font-size="9.5" letter-spacing="1.1" fill="{t['ink_muted']}">END OF SPEC · JAKARTA, ID</text>
-    <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="10" fill="none" stroke="{t['border']}" stroke-width="1"/>
+  <rect x="6" y="7" width="{w - 8}" height="{h - 9}" rx="14" fill="{t['shadow']}"/>
+  <rect x="1" y="1" width="{w - 8}" height="{h - 9}" rx="14" fill="{t['paper_hi']}" stroke="{t['outline']}" stroke-width="2"/>
+  <g transform="translate(18, 16)">
+    {sun_mark_svg(f"footer-sun-{mode}", scale=0.60)}
+  </g>
+  <text x="68" y="34" class="mono" font-size="10.5" font-weight="700" letter-spacing="1.2" fill="{t['ink']}">A SYSTEM WITH A FACE // ADITYA HIMAWAN</text>
+  <text x="68" y="52" class="mono" font-size="9.2" letter-spacing="1" fill="{t['muted']}">PRINTED IN CODE · SUNNYSIDE STUDIO · JAKARTA, ID</text>
+  <g transform="translate(692, 23)">
+    <rect x="0" y="0" width="160" height="26" rx="13" fill="{t['cobalt']}" stroke="#191a2e" stroke-width="1.6"/>
+    <text x="80" y="16.5" text-anchor="middle" class="mono" font-size="9" font-weight="700" letter-spacing="1" fill="#fffaf1">ADITYAHIMAONE.SPACE</text>
   </g>
 </svg>
 '''
@@ -720,12 +561,11 @@ def build_footer(t: dict, mode: str) -> str:
 def main() -> None:
     for mode, theme in THEMES.items():
         (ASSETS / f"hero-{mode}.svg").write_text(build_hero(theme, mode), encoding="utf-8")
-        (ASSETS / f"craft-{mode}.svg").write_text(build_craft(theme, mode), encoding="utf-8")
+        (ASSETS / f"stickers-{mode}.svg").write_text(build_stickers(theme, mode), encoding="utf-8")
         for name, svg in build_cards(theme, mode).items():
             (ASSETS / f"{name}-{mode}.svg").write_text(svg, encoding="utf-8")
-        (ASSETS / f"stack-{mode}.svg").write_text(build_stack(theme, mode), encoding="utf-8")
         (ASSETS / f"footer-{mode}.svg").write_text(build_footer(theme, mode), encoding="utf-8")
-    print(f"Generated static animated SVG plates in {ASSETS}")
+    print(f"Generated Sunnyside animated SVG plates in {ASSETS}")
 
 
 if __name__ == "__main__":

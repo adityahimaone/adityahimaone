@@ -1,57 +1,56 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="432" height="174" viewBox="0 0 432 174" role="img" aria-label="IDX Orderbook Analyzer — Multi-snapshot orderbook delta, wall detection &amp; screening for IHSG trading.">
+<svg xmlns="http://www.w3.org/2000/svg" width="432" height="240" viewBox="0 0 432 240" role="img" aria-label="IDX Orderbook Analyzer — Multi-snapshot orderbook delta &amp; wall detection for IHSG.">
   <defs>
-    <clipPath id="card-04-dark">
-      <rect x="0.5" y="0.5" width="431" height="173" rx="10"/>
+    <pattern id="slv-dots-04-dark" width="20" height="20" patternUnits="userSpaceOnUse">
+      <circle cx="10" cy="10" r="1.4" fill="#191a2e" fill-opacity="0.14"/>
+    </pattern>
+    <clipPath id="slv-clip-04-dark">
+      <rect x="12" y="12" width="400" height="152" rx="10"/>
     </clipPath>
   </defs>
   <style>
-    .sans { font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'SF Pro Display', 'Segoe UI', Helvetica, Arial, sans-serif; }
-    .mono { font-family: 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, Monaco, Consolas, monospace; }
+    .disp { font-family: 'Syne', 'Space Grotesk', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+    .sans { font-family: 'Geist', 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, sans-serif; }
+    .mono { font-family: 'Geist Mono', 'SF Mono', 'JetBrains Mono', ui-monospace, Menlo, monospace; }
     
-      .bar-wall { animation: wallPulse 2.6s ease-in-out infinite; transform-origin: 51px 62px; }
-      @keyframes wallPulse {
-        0%, 100% { transform: scaleY(1); opacity: 1; }
-        50% { transform: scaleY(0.76); opacity: 0.72; }
-      }
-    
+      .wall-pulse { transform-origin: 56px 84px; animation: wallBeat 2.8s ease-in-out infinite; }
+      @keyframes wallBeat { 0%, 100% { transform: scaleY(1); } 50% { transform: scaleY(0.78); } }
     @media (prefers-reduced-motion: reduce) {
       * { animation: none !important; }
     }
   </style>
-  <g clip-path="url(#card-04-dark)">
-    <rect x="0" y="0" width="432" height="174" fill="#11161F"/>
-    <!-- Header Bar -->
-    <rect x="0" y="0" width="432" height="32" fill="#161C26"/>
-    <line x1="0" y1="32" x2="432" y2="32" stroke="#2A3444" stroke-width="1"/>
-    <text x="18" y="20" class="mono" font-size="9.5" font-weight="600" letter-spacing="1.1" fill="#FF5A1F">PRJ-04</text>
-    <text x="68" y="20" class="mono" font-size="9.5" fill="#2A3444">//</text>
-    <text x="84" y="20" class="mono" font-size="9.5" letter-spacing="1" fill="#647082">PYTHON · QUANT</text>
-    <text x="414" y="20" text-anchor="end" class="mono" font-size="10" fill="#647082">↗</text>
 
-    <!-- Title & Copy -->
-    <text x="20" y="64" class="sans" font-size="18" font-weight="700" letter-spacing="-0.4" fill="#F0F4F8">IDX Orderbook Analyzer</text>
-    <text x="20" y="90" class="sans" font-size="12.5" fill="#9AA5B4">Multi-snapshot orderbook delta, wall</text>
-    <text x="20" y="108" class="sans" font-size="12.5" fill="#9AA5B4">detection &amp; screening for IHSG trading.</text>
+  <!-- Hard Directional Offset Shadow -->
+  <rect x="6" y="7" width="424" height="231" rx="14" fill="#090b0d"/>
+  <!-- Printed Paper Hi Card Frame -->
+  <rect x="1" y="1" width="424" height="231" rx="14" fill="#1e2227" stroke="#383e4a" stroke-width="2"/>
 
-    <!-- Animated Micro-Illustration Box (Right) -->
-    <g transform="translate(316, 48)">
-      <rect x="0" y="0" width="96" height="76" rx="6" fill="#161C26" stroke="#2A3444" stroke-width="1"/>
-      
-      <line x1="14" y1="62" x2="82" y2="62" stroke="#2A3444" stroke-width="1"/>
-      <rect x="18" y="38" width="10" height="24" rx="1.5" fill="#647082" opacity="0.45"/>
-      <rect x="32" y="28" width="10" height="34" rx="1.5" fill="#647082" opacity="0.65"/>
-      <rect x="46" y="16" width="10" height="46" rx="1.5" fill="#FF5A1F" class="bar-wall"/>
-      <rect x="60" y="34" width="10" height="28" rx="1.5" fill="#647082" opacity="0.55"/>
-      <rect x="74" y="44" width="10" height="18" rx="1.5" fill="#647082" opacity="0.4"/>
-      <line x1="14" y1="22" x2="82" y2="22" stroke="#FF5A1F" stroke-width="1" stroke-dasharray="2 2"/>
+  <!-- Sunnyside Generated Sleeve (16:10 art panel) -->
+  <g clip-path="url(#slv-clip-04-dark)">
+    <rect x="12" y="12" width="400" height="152" fill="#ffd23f"/>
+    <rect x="12" y="12" width="400" height="152" fill="url(#slv-dots-04-dark)"/>
+    <!-- Thin Architectural Arc Ring behind the shout -->
+    <circle cx="324.0" cy="106.2" r="94" fill="none" stroke="#191a2e" stroke-opacity="0.32" stroke-width="2.2"/>
+    <!-- Giant 3-Char Shout (Syne 800, tight tracking, baseline ~66%) -->
+    <text x="32" y="122" class="disp" font-size="80" font-weight="800" letter-spacing="-6" fill="#191a2e">IDX</text>
+    <!-- Single Animated Geometric Ornament -->
     
-    </g>
-
-    <!-- Footer Meta Strip -->
-    <line x1="20" y1="138" x2="412" y2="138" stroke="#263040" stroke-width="1"/>
-    <text x="20" y="158" class="mono" font-size="9.5" letter-spacing="0.8" fill="#647082">ORDERBOOK DELTA · WALL DETECTION · IHSG</text>
-    <text x="412" y="158" text-anchor="end" class="mono" font-size="9.5" font-weight="600" letter-spacing="0.8" fill="#FF5A1F">VIEW REPO →</text>
-
-    <rect x="0.5" y="0.5" width="431" height="173" rx="10" fill="none" stroke="#2A3444" stroke-width="1"/>
+      <g transform="translate(270, 52)">
+        <line x1="0" y1="84" x2="112" y2="84" stroke="#191a2e" stroke-opacity="0.4" stroke-width="1.6"/>
+        <rect x="8" y="48" width="14" height="36" rx="2" fill="#191a2e" fill-opacity="0.32"/>
+        <rect x="28" y="34" width="14" height="50" rx="2" fill="#191a2e" fill-opacity="0.48"/>
+        <rect x="48" y="14" width="16" height="70" rx="2" fill="#ff6a2b" stroke="#191a2e" stroke-width="1.6" class="wall-pulse"/>
+        <rect x="70" y="40" width="14" height="44" rx="2" fill="#191a2e" fill-opacity="0.45"/>
+        <rect x="90" y="56" width="14" height="28" rx="2" fill="#191a2e" fill-opacity="0.3"/>
+        <line x1="0" y1="24" x2="112" y2="24" stroke="#ff6a2b" stroke-width="1.8" stroke-dasharray="3 3"/>
+      </g>
+    <!-- Two Mono Catalog Rails (never overlapped) -->
+    <text x="32" y="36" class="mono" font-size="9" font-weight="700" letter-spacing="1.5" fill="#191a2e" opacity="0.84">AH—004 / GENERATED SLEEVE</text>
+    <text x="32" y="150" class="mono" font-size="8.8" font-weight="600" letter-spacing="1.4" fill="#191a2e" opacity="0.82">ORDERBOOK / WALL SCAN</text>
   </g>
+  <rect x="12" y="12" width="400" height="152" rx="10" fill="none" stroke="#191a2e" stroke-width="1.8"/>
+
+  <!-- Bottom Printed Caption Bar -->
+  <text x="16" y="191" class="disp" font-size="16.5" font-weight="800" letter-spacing="-0.4" fill="#f3ecdf">IDX Orderbook Analyzer</text>
+  <text x="410" y="190" text-anchor="end" class="mono" font-size="9" font-weight="700" letter-spacing="1" fill="#465ee8">PYTHON ↗</text>
+  <text x="16" y="213" class="sans" font-size="12" fill="#a19cae">Multi-snapshot orderbook delta &amp; wall detection for IHSG.</text>
 </svg>
