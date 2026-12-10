@@ -32,14 +32,14 @@
     <!-- Header Strip -->
     <circle cx="28" cy="26" r="4" fill="#ff6a2b" class="live-dot"/>
     <text x="40" y="29.5" class="mono" font-size="10" font-weight="700" letter-spacing="1.3" fill="#f3ecdf">04 // LIVE GITHUB TELEMETRY</text>
-    <text x="850" y="29.5" text-anchor="end" class="mono" font-size="9.2" font-weight="600" letter-spacing="1" fill="#a19cae">SYNCED 2026-12-09 UTC</text>
+    <text x="850" y="29.5" text-anchor="end" class="mono" font-size="9.2" font-weight="600" letter-spacing="1" fill="#a19cae">SYNCED 2026-12-10 UTC</text>
     <line x1="24" y1="42" x2="850" y2="42" stroke="#383e4a" stroke-opacity="0.25" stroke-width="1.4"/>
 
     <!-- Center Vertical Divider -->
     <line x1="430" y1="54" x2="430" y2="216" stroke="#383e4a" stroke-opacity="0.22" stroke-width="1.2" stroke-dasharray="3 3"/>
 
     <!-- Left KPIs & Languages -->
-    <text x="28" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">CONTRIBS / YR</text><text x="28" y="96" class="disp" font-size="24" font-weight="800" fill="#465ee8">1,631</text><text x="138" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">PUBLIC REPOS</text><text x="138" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">96</text><text x="244" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">TOTAL STARS</text><text x="244" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">123</text><text x="338" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">FOLLOWERS</text><text x="338" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">18</text>
+    <text x="28" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">CONTRIBS / YR</text><text x="28" y="96" class="disp" font-size="24" font-weight="800" fill="#465ee8">1,631</text><text x="138" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">PUBLIC REPOS</text><text x="138" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">96</text><text x="244" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">TOTAL STARS</text><text x="244" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">124</text><text x="338" y="70" class="mono" font-size="8.4" font-weight="600" letter-spacing="0.7" fill="#a19cae">FOLLOWERS</text><text x="338" y="96" class="disp" font-size="24" font-weight="800" fill="#f3ecdf">18</text>
     <line x1="28" y1="112" x2="404" y2="112" stroke="#383e4a" stroke-opacity="0.2" stroke-width="1"/>
     <text x="28" y="128" class="mono" font-size="8.6" font-weight="700" letter-spacing="1.1" fill="#a19cae">LANGUAGE MIX · OWNED REPOS</text>
     <rect x="28.0" y="138" width="189.5" height="13" rx="3" fill="#465ee8" stroke="#191a2e" stroke-width="1.3"/><rect x="220.5" y="138" width="54.2" height="13" rx="3" fill="#ff6a2b" stroke="#191a2e" stroke-width="1.3"/><rect x="277.7" y="138" width="45.5" height="13" rx="3" fill="#ffd23f" stroke="#191a2e" stroke-width="1.3"/><rect x="326.2" y="138" width="37.6" height="13" rx="3" fill="#b7e4c7" stroke="#191a2e" stroke-width="1.3"/><rect x="366.8" y="138" width="34.2" height="13" rx="3" fill="#ffb6e1" stroke="#191a2e" stroke-width="1.3"/>
